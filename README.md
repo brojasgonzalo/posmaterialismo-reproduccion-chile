@@ -1,7 +1,5 @@
 # Posmaterialismo y comportamiento reproductivo en Chile
 
-Código del análisis para un artículo en preparación de Gonzalo Bustamante Rojas y Andrés Biehl.
-
 ## Idea general
 
 La teoría de la segunda transición demográfica plantea que los valores orientados a la autonomía y la autorrealización compiten con tener hijos. Este análisis explora, de forma correlacional, si en Chile el posmaterialismo (en el sentido de Inglehart) se asocia con tener hijos y con cuántos hijos se tiene. La estimación principal usa la World Values Survey (1990-2018) y se replica con la Encuesta Bicentenario UC (2006-2014), en hombres y mujeres de 18 a 59 años.
