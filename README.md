@@ -29,7 +29,7 @@ Bicentenario/
 
 **Variable explicativa.** En la WVS, el índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre la muestra analítica. El índice de 4 ítems (Y002) se usa como prueba de robustez.
 
-La Encuesta Bicentenario no incluye la batería de Inglehart, así que la réplica es conceptual: usa un índice de actitudes asociadas a la segunda transición demográfica. Es el promedio de los puntajes z de tres ítems: matrimonio homosexual, convivencia sin matrimonio y derecho al aborto (olas 2006, 2008, 2011, 2013 y 2014). La alternativa es usar solo el ítem de aborto, disponible en las 7 olas. Se elige con `BICVAL` en el bloque [1], y la medida que no se elige entra como prueba de robustez.
+La Encuesta Bicentenario no incluye la batería de Inglehart, así que la réplica es conceptual: usa un índice de actitudes asociadas a la segunda transición demográfica. Es el promedio de los puntajes z de tres ítems: matrimonio homosexual, convivencia sin matrimonio y derecho al aborto (olas 2006, 2008, 2011, 2013 y 2014). La alternativa es usar solo el ítem de aborto, disponible en las 7 olas. 
 
 **Variables dependientes.**
 - Tiene hijos (logit).
@@ -95,7 +95,7 @@ AME por tramo de edad, de un modelo M2 que interactúa la medida de valores con 
   - Entre los 18 y 24 años, una desviación estándar más de posmaterialismo va con 5,4 puntos porcentuales menos de probabilidad de tener hijos (IC: −9,3 a −1,5).
   - Entre los 35 y 39 años, va con 0,14 hijos menos (IC: −0,26 a −0,01).
 - Desde los 25 años, la asociación con tener hijos es prácticamente cero en ambos sexos.
-- Las pruebas conjuntas de que la asociación cambia con la edad no son significativas (p entre 0,06 y 0,82). Con 24 estimaciones en la figura, que dos salgan significativas puede deberse al azar, así que el patrón por edad hay que leerlo con cautela.
+- Las pruebas conjuntas de que la asociación cambia con la edad no son significativas (p entre 0,06 y 0,82). Con 24 estimaciones en la figura, que dos salgan significativas... puede deberse al azar.
 
 Versión sin ponderar: [F2_tempo_age_uw.png](WVS/figuras/F2_tempo_age_uw.png).
 
