@@ -554,4 +554,122 @@ twoway (rcap ll ul y if female == 0, horizontal lcolor("$C_MEN") lwidth(medthin)
     plotregion(color(white)) xsize(10) ysize(5.5)
 graph export "figuras/F3_robustness.png", replace width(2200)
 
-log close wvs
+
+*=============================================================
+**# [8] APORTE DE LA EDUCACION (KHB)
+*  Dos descomposiciones del coeficiente del posmaterialismo:
+*    A: M1 -> M2, Z = educación
+*       (¿cuánto cambia la asociación al comparar personas con la misma educación?)
+*    B: M1 -> M3, Z = educación + bloque de M3
+*       (del cambio total, ¿qué parte es educación y qué parte el resto?)
+*  Concomitantes en ambas: edad, edad al cuadrado y olas (M1).
+*  Para el número de hijos (Poisson) no hay reescalamiento; khb lo marca como
+*  "experimental", pero la diferencia y sus componentes se leen igual.
+*  Se puede correr solo, junto con el bloque [1]: carga la base analítica.
+*=============================================================
+
+cd "$ROOT"
+use "resultados/wvs_analitica.dta", clear
+
+local C1 "age age2 wv_2 wv_3 wv_4 wv_5 wv_6"
+local ZA "ed_2 ed_3"
+local ZB "ed_2 ed_3 un_2 un_3 un_4 employed livpar income"
+
+tempname HE
+postfile `HE' str1 decomp str8 outcome str3 wgt byte female str40 term int ord ///
+    double(b se pdiff pred) using "resultados/khb_educacion.dta", replace
+
+foreach W in w uw {
+    if "`W'" == "w" local wexp "[pweight=wt]"
+    else local wexp ""
+    foreach o in parent nchild {
+        if "`o'" == "parent" local mod logit
+        else local mod poisson
+        forvalues s = 0/1 {
+            foreach D in A B {
+                di as text _n "==== KHB educación: `D', `o', female = `s', `W' ===="
+                capture noisily khb `mod' `o' postmat_z || `Z`D'' `wexp' if insample & female == `s', ///
+                    concomitant(`C1') disentangle summary vce(robust)
+                if _rc continue
+                tempname B V DIS
+                matrix `B' = e(b)
+                matrix `V' = e(V)
+                * Reduced, Full y Diff (en la fila Diff, pred = % de la asociación total)
+                post `HE' ("`D'") ("`o'") ("`W'") (`s') ("Reduced") (1) (`B'[1,1]) (sqrt(`V'[1,1])) (.) (.)
+                post `HE' ("`D'") ("`o'") ("`W'") (`s') ("Full")    (2) (`B'[1,2]) (sqrt(`V'[2,2])) (.) (.)
+                post `HE' ("`D'") ("`o'") ("`W'") (`s') ("Diff")    (3) (`B'[1,3]) (sqrt(`V'[3,3])) (.) (e(pct_postmat_z))
+                post `HE' ("`D'") ("`o'") ("`W'") (`s') ("Rescale") (4) (e(rescale_postmat_z)) (.) (.) (.)
+                * Aporte de cada variable de Z
+                matrix `DIS' = e(disentangle)
+                local zn : rownames `DIS'
+                local k = 0
+                foreach z of local zn {
+                    local ++k
+                    post `HE' ("`D'") ("`o'") ("`W'") (`s') ("`z'") (10 + `k') ///
+                        (`DIS'[`k',1]) (`DIS'[`k',2]) (`DIS'[`k',3]) (`DIS'[`k',4])
+                }
+            }
+        }
+    }
+}
+postclose `HE'
+
+* Tabla A5 (Word)
+use "resultados/khb_educacion.dta", clear
+preserve
+    * Educación en conjunto (medio + alto)
+    keep if inlist(term, "ed_2", "ed_3")
+    collapse (sum) b pdiff pred, by(decomp outcome wgt female)
+    gen str40 term = "Education (middle + high)"
+    gen int ord = 5
+    gen double se = .
+    tempfile edtot
+    save `edtot'
+restore
+append using `edtot'
+
+replace term = "Total association (reduced)"      if term == "Reduced"
+replace term = "Net of Z (full)"                  if term == "Full"
+replace term = "Difference attributable to Z"     if term == "Diff"
+replace term = "Rescaling factor"                 if term == "Rescale"
+replace term = "  Education: middle"              if term == "ed_2"
+replace term = "  Education: high"                if term == "ed_3"
+replace term = "  Cohabiting"                     if term == "un_2"
+replace term = "  Separated, divorced or widowed" if term == "un_3"
+replace term = "  Single, never married"          if term == "un_4"
+replace term = "  Employed"                       if term == "employed"
+replace term = "  Lives with parents"             if term == "livpar"
+replace term = "  Subjective income"              if term == "income"
+
+gen str24 coef = string(b, "%6.3f") + cond(missing(se), "", " (" + string(se, "%5.3f") + ")")
+replace coef = string(b, "%5.2f") if ord == 4
+gen str10 sdiff = cond(missing(pdiff), "", string(pdiff, "%5.1f") + "%")
+gen str10 stot  = cond(missing(pred),  "", string(pred,  "%5.1f") + "%")
+keep decomp outcome wgt female term ord coef sdiff stot
+reshape wide coef sdiff stot, i(decomp outcome wgt ord term) j(female)
+rename (term coef0 sdiff0 stot0 coef1 sdiff1 stot1) ///
+       (Term Men Men_pct_diff Men_pct_total Women Women_pct_diff Women_pct_total)
+sort wgt outcome decomp ord
+
+putdocx clear
+putdocx begin
+putdocx paragraph
+putdocx text ("Table A5. Contribution of education to the change in the postmaterialism coefficient: KHB decompositions")
+foreach W in w uw {
+    foreach o in parent nchild {
+        foreach D in A B {
+            local tw = cond("`W'" == "w", "Weighted", "Unweighted")
+            local to = cond("`o'" == "parent", "has children (logit)", "number of children (Poisson)")
+            local td = cond("`D'" == "A", "M1 to M2 (Z = education)", "M1 to M3 (Z = education + M3 block)")
+            putdocx paragraph
+            putdocx text ("`tw'. Outcome: `to'. Decomposition: `td'.")
+            putdocx table t`W'`o'`D' = data(Term Men Men_pct_diff Men_pct_total Women Women_pct_diff Women_pct_total) ///
+                if wgt == "`W'" & outcome == "`o'" & decomp == "`D'", varnames
+        }
+    }
+}
+putdocx paragraph
+putdocx text ("Coefficients of the postmaterialism index (z); robust standard errors in parentheses. Concomitants in all decompositions: age, age squared and wave fixed effects. Reduced: total association, on the scale of the full model. Full: association net of Z. Difference = Reduced minus Full. pct_diff: each variable's share of the difference. pct_total: each variable's contribution as a percentage of the total association (on the Difference row, the whole difference as a percentage of the total). Rescaling factor: reduced coefficient divided by the coefficient of the model without Z; close to 1 is expected for Poisson.")
+putdocx save "tablas/A5_khb_education.docx", replace
+
+capture log close wvs

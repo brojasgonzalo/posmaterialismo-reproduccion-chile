@@ -17,10 +17,12 @@ Las bases no están en el repositorio.
 WVS/
   analisis_wvs.do               análisis principal
   figuras/
+  tablas/
 Bicentenario/
   construir_bicentenario.do     arma la base desde los archivos anuales
   analisis_bicentenario.do      réplica del análisis WVS
   figuras/
+  tablas/
 ```
 
 ## Medidas
@@ -46,7 +48,7 @@ Se estiman tres modelos, siempre sobre la misma muestra:
 
 Las variables que se suman en M3 pueden ser consecuencia de tener hijos, por lo que M3 se lee como una asociación condicional y no como un modelo "con controles".
 
-- **Comparación entre modelos.** Se reportan efectos marginales promedio (AME) y un modelo lineal de probabilidad. No se comparan odds ratios entre logit anidados, porque cambian de escala entre modelos (Mood, 2010). El paso de M2 a M3 se descompone con el método KHB (Karlson, Holm y Breen, 2012).
+- **Comparación entre modelos.** Se reportan efectos marginales promedio (AME) y un modelo lineal de probabilidad. No se comparan odds ratios entre logit anidados, porque cambian de escala entre modelos (Mood, 2010). El paso de M2 a M3 se descompone con el método KHB (Karlson, Holm y Breen, 2012). Con el mismo método se mide el aporte de la educación, de dos formas: el paso de M1 a M2 (solo educación) y el paso completo de M1 a M3 (educación junto con el bloque de M3).
 - **Tempo.** AME del posmaterialismo por tramo de edad (18-24, 25-29, 30-34, 35-39, 40-49 y 50-59).
 - **Sexo.** Hombres y mujeres se estiman por separado. La diferencia entre ambos se prueba en un modelo conjunto totalmente interactuado con sexo.
 - **Ponderación.** Todo se estima con y sin ponderador (sufijos `_w` y `_uw`). El ponderador se reescala a media 1 dentro de cada ola.
@@ -72,6 +74,24 @@ Pruebas de robustez:
 | `F2_tempo_age_*.png` | AME de la medida de valores sobre tener hijos y sobre el número de hijos, por tramo de edad (`_w` ponderado, `_uw` sin ponderar) |
 | `F3_robustness*.png` | AME de M2 bajo las especificaciones alternativas |
 
+## Tablas
+
+En Bicentenario los nombres llevan además el sufijo de la medida de valores (`_indice`).
+
+| Archivo | Contenido |
+|---|---|
+| `T1_descriptives` | Descriptivos de la muestra analítica por sexo |
+| `T2_parent_ame_*` | AME sobre tener hijos, M1 a M3, y modelo lineal de probabilidad |
+| `T3_nchild_ame_*` | AME sobre el número de hijos (Poisson) |
+| `T4_nchild_parents_ame_*` | AME sobre el número de hijos entre quienes tienen (Poisson truncado en cero) |
+| `T5_khb_*` | Descomposición KHB del paso de M2 a M3 |
+| `T6_sexdiff_*` | Diferencia entre mujeres y hombres en el AME (M2) |
+| `A1` a `A3` | Coeficientes completos (odds ratios y razones de tasas) |
+| `A4_robustness` | AME de M2 bajo las especificaciones alternativas |
+| `A5_khb_education` | Aporte de la educación (KHB): pasos de M1 a M2 y de M1 a M3 |
+
+Los sufijos `_w` y `_uw` indican estimación con y sin ponderador.
+
 ## Notas de armonización
 
 **WVS**
@@ -85,6 +105,7 @@ Pruebas de robustez:
 - En 2014 solo se pregunta si tiene hijos (no cuántos) y no se pregunta la actividad del entrevistado. El empleo lleva una categoría "no preguntado" para 2014, que queda absorbida por el efecto fijo de esa ola.
 - El archivo original de 2009 trae 249 filas vacías, que se eliminan.
 - Educación (3 niveles) y situación de pareja (4 categorías) se armonizan con las mismas categorías que en la WVS.
+- Las olas 2016 a 2023 no preguntan por hijos propios. 2024 sí pregunta y trae los ítems de valores, pero no se incluye en esta versión. 2025 pregunta por hijos pero no trae los ítems de valores.
 
 ## Referencias
 

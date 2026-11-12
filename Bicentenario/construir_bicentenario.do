@@ -5,6 +5,10 @@
   Olas que preguntan por hijos: 2006, 2008, 2009, 2011, 2012 y 2013 (número de
   hijos) y 2014 (solo si tiene hijos). Hombres y mujeres de todas las edades;
   el filtro de edad se aplica en analisis_bicentenario.do.
+  Las olas 2016-2023 no preguntan por hijos propios. 2024 sí pregunta (f37,
+  f38) y trae los ítems de valores, pero se dejó fuera el 12-11-2026: deja un
+  salto de diez años en la serie. 2025 pregunta por hijos pero no trae los
+  ítems de valores.
 
   Se arma directo desde los archivos anuales y no desde bicentenario_panel.dta,
   porque ese panel:
