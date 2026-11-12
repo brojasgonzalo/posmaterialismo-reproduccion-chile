@@ -1,0 +1,8 @@
+# Solo se versionan los do-files, las figuras y el README.
+# Bases de datos, resultados, tablas, logs y bibliografía quedan fuera.
+*
+!*/
+!.gitignore
+!README.md
+!*.do
+!**/figuras/*.png
