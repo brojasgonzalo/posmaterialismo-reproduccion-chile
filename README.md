@@ -68,11 +68,79 @@ Pruebas de robustez:
 
 ## Figuras
 
-| Archivo | Contenido |
-|---|---|
-| `F1_postmat_by_parenthood.png` (WVS) / `F1_values_by_parenthood_indice.png` (Bicentenario) | Medida de valores por ola, según si la persona tiene hijos, hombres y mujeres |
-| `F2_tempo_age_*.png` | AME de la medida de valores sobre tener hijos y sobre el número de hijos, por tramo de edad (`_w` ponderado, `_uw` sin ponderar) |
-| `F3_robustness*.png` | AME de M2 bajo las especificaciones alternativas |
+**Cómo leer las figuras 2 y 3.**
+- Cada punto es el efecto marginal promedio (AME) de subir una desviación estándar la medida de valores, comparando personas de igual edad, ola y educación (modelo M2).
+- La línea horizontal o vertical que acompaña al punto es su intervalo de confianza al 95%. Si cruza la línea punteada del cero, la asociación no se distingue de cero.
+- El panel izquierdo está en probabilidad de tener hijos: 0.01 equivale a 1 punto porcentual.
+- El panel derecho está en número esperado de hijos: 0.05 equivale a cinco centésimas de hijo.
+- Azul con círculo son hombres; naranja con rombo, mujeres.
+
+### World Values Survey
+
+**Figura 1. Posmaterialismo según si la persona tiene hijos**
+
+![Índice de posmaterialismo por ola, según tenencia de hijos](WVS/figuras/F1_postmat_by_parenthood.png)
+
+Promedio del índice de 12 ítems (0-5) en cada ola, entre quienes tienen hijos (línea continua) y quienes no (línea punteada), con ponderador.
+- Entre los hombres, quienes no tienen hijos tienen un índice más alto en todas las olas. Entre las mujeres pasa lo mismo en todas las olas salvo 2012.
+- La brecha es bruta: quienes no tienen hijos son en promedio más jóvenes, y la figura no descuenta la edad. Eso lo hacen los modelos.
+- No hay una tendencia ascendente del posmaterialismo en el período: entre los hombres, el índice es más bajo en 2018 que en 1990.
+
+**Figura 2. Asociación por tramo de edad**
+
+![AME del posmaterialismo por tramo de edad](WVS/figuras/F2_tempo_age_w.png)
+
+AME por tramo de edad, de un modelo M2 que interactúa la medida de valores con el tramo de edad. Si el posmaterialismo atrasara la llegada de los hijos sin cambiar cuántos se tienen al final, se esperaría una asociación negativa en los tramos jóvenes que se apaga en los mayores.
+- Solo dos estimaciones se distinguen de cero, ambas en mujeres.
+  - Entre los 18 y 24 años, una desviación estándar más de posmaterialismo va con 5,4 puntos porcentuales menos de probabilidad de tener hijos (IC: −9,3 a −1,5).
+  - Entre los 35 y 39 años, va con 0,14 hijos menos (IC: −0,26 a −0,01).
+- Desde los 25 años, la asociación con tener hijos es prácticamente cero en ambos sexos.
+- Las pruebas conjuntas de que la asociación cambia con la edad no son significativas (p entre 0,06 y 0,82). Con 24 estimaciones en la figura, que dos salgan significativas puede deberse al azar, así que el patrón por edad hay que leerlo con cautela.
+
+Versión sin ponderar: [F2_tempo_age_uw.png](WVS/figuras/F2_tempo_age_uw.png).
+
+**Figura 3. Robustez**
+
+![AME del posmaterialismo bajo especificaciones alternativas](WVS/figuras/F3_robustness.png)
+
+Cada fila es una forma distinta de estimar M2; la primera es la especificación principal.
+- Ninguna de las 44 estimaciones es significativa al 5%.
+- Los intervalos descartan asociaciones grandes. Por cada desviación estándar, el efecto no pasa de unos ±2,5 puntos porcentuales en la probabilidad de tener hijos ni de alrededor de una décima de hijo.
+- El resultado no depende del ponderador, de la forma del modelo, de incluir 1990, de cómo se controla la edad, de agregar la cohorte de nacimiento, de la cobertura urbana ni del índice usado.
+- Entre las mujeres, la leve asociación negativa con tener hijos desaparece al excluir a las menores de 25 años, en línea con la figura 2.
+- Las filas de M3 corren las estimaciones hacia valores positivos. Es el efecto de comparar personas con la misma situación de pareja (ver tabla T5).
+
+### Encuesta Bicentenario
+
+**Figura 1. Valores familiares según si la persona tiene hijos**
+
+![Índice de valores familiares por año, según tenencia de hijos](Bicentenario/figuras/F1_values_by_parenthood_indice.png)
+
+Promedio del índice de valores familiares liberales (z) en los años que lo tienen (2006, 2008, 2011, 2013 y 2014), con ponderador.
+- Quienes no tienen hijos son más liberales en todos los años.
+- Ambos grupos se liberalizan en el período, sobre todo entre 2011 y 2013.
+- Entre las mujeres la brecha se cierra en 2014; entre los hombres se amplía hacia el final.
+- Igual que en la WVS, la brecha es bruta y no descuenta la edad.
+
+**Figura 2. Asociación por tramo de edad**
+
+![AME de la medida de valores por tramo de edad](Bicentenario/figuras/F2_tempo_age_indice_w.png)
+
+- Ninguna estimación por tramo de edad se distingue de cero, y las pruebas conjuntas tampoco son significativas (p entre 0,21 y 0,87).
+- No se replica la asociación negativa de las mujeres de 18 a 24 años que aparece en la WVS: en Bicentenario esa estimación es positiva (+2,5 puntos) y no significativa.
+
+Versión sin ponderar: [F2_tempo_age_indice_uw.png](Bicentenario/figuras/F2_tempo_age_indice_uw.png).
+
+**Figura 3. Robustez**
+
+![AME de la medida de valores bajo especificaciones alternativas](Bicentenario/figuras/F3_robustness_indice.png)
+
+Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenario.
+- En la especificación principal ninguna estimación se distingue de cero. Hombres: 0,0 puntos en la probabilidad de tener hijos y +0,001 hijos. Mujeres: +0,8 puntos y −0,03 hijos.
+- Solo dos de las 42 estimaciones son significativas al 5%, ambas en mujeres:
+  - con M3 sin ponderar, la probabilidad de tener hijos (+1,3 puntos);
+  - con la medida alternativa (solo aborto), el número de hijos (−0,06).
+- En el número de hijos, las estimaciones de las mujeres son negativas en todas las especificaciones (entre −0,01 y −0,06), aunque casi nunca significativas.
 
 ## Tablas
 
