@@ -25,16 +25,6 @@ Bicentenario/
   figuras/
 ```
 
-## Cómo correr
-
-Requiere Stata 17. En cada do-file solo hay que ajustar las rutas del bloque [1]. Los paquetes `estout` y `khb` se instalan solos si faltan.
-
-1. `WVS/analisis_wvs.do`
-2. `Bicentenario/construir_bicentenario.do`
-3. `Bicentenario/analisis_bicentenario.do`
-
-Cada do-file crea las carpetas `tablas/`, `figuras/`, `resultados/` y `logs/`. Las salidas están en inglés.
-
 ## Medidas
 
 **Variable explicativa.** En la WVS, el índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre la muestra analítica. El índice de 4 ítems (Y002) se usa como prueba de robustez.
