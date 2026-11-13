@@ -161,11 +161,13 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
 - Entre las mujeres, la educación alta reduce las odds de tener hijos a la mitad o menos.
 - Al comparar personas con la misma situación de pareja, la asociación de los valores se corre hacia arriba. En la WVS, la descomposición KHB muestra que ese movimiento viene sobre todo de la soltería (63% del cambio en hombres y 84% en mujeres; en ellas el cambio es significativo). No significa que las personas posmaterialistas tengan más hijos: es el efecto de comparar dentro de una misma situación de pareja, que además puede ser consecuencia de tener hijos.
 
-**Por confirmar: el papel de la educación.** En Bicentenario, entre las mujeres, la asociación total cercana a cero esconde dos fuerzas que se compensan:
-- Una vía negativa a través de la educación: las mujeres más liberales tienen más educación, y las más educadas tienen hijos con menos frecuencia.
-- Una asociación positiva al comparar mujeres con la misma educación.
+**Parte de la asociación negativa pasa por la educación.** Es el resultado más consistente del análisis: aparece en ambas encuestas, en ambos sexos y con y sin ponderador.
+- Las personas más posmaterialistas o más liberales tienen más educación, y las más educadas tienen menos hijos. La descomposición KHB del paso de M1 a M2 muestra que esa vía es negativa en los 16 casos (2 encuestas, 2 resultados, 2 sexos, con y sin ponderador) y significativa en 15. Es más fuerte entre las mujeres.
+- En la WVS, antes de considerar la educación, las mujeres más posmaterialistas tienen menor probabilidad de tener hijos (significativo con ponderador). Entre la mitad y dos tercios de esa asociación se debe a diferencias educativas, y lo que queda deja de ser significativo.
+- Al comparar personas con la misma educación, la asociación de los valores queda cerca de cero y en ningún caso es significativa. En Bicentenario, entre las mujeres, incluso se vuelve levemente positiva.
+- En el paso completo de M1 a M3, la educación explica entre un quinto y la mitad del cambio; el resto corresponde sobre todo a la situación de pareja.
 
-Falta ver si este patrón se repite en la WVS.
+Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
 
 En síntesis, los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras: en Chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
 

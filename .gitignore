@@ -8,3 +8,5 @@
 !**/figuras/*.png
 !**/tablas/*.rtf
 !**/tablas/*.docx
+# Archivos temporales de Word (tabla abierta)
+~$*
