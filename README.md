@@ -142,23 +142,32 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
   - con la medida alternativa (solo aborto), el número de hijos (−0,06).
 - En el número de hijos, las estimaciones de las mujeres son negativas en todas las especificaciones (entre −0,01 y −0,06), aunque casi nunca significativas.
 
-## Tablas
+## Conclusiones
 
-En Bicentenario los nombres llevan además el sufijo de la medida de valores (`_indice`).
+**No hay una asociación robusta entre valores y comportamiento reproductivo.** En ninguna de las dos encuestas el posmaterialismo (WVS) ni los valores familiares liberales (Bicentenario) se asocian de forma consistente con tener hijos o con cuántos se tienen. Las estimaciones principales están cerca de cero, y los intervalos descartan asociaciones grandes: a lo más unos 2,5 puntos porcentuales en la probabilidad de tener hijos y alrededor de una décima de hijo por cada desviación estándar.
 
-| Archivo | Contenido |
-|---|---|
-| `T1_descriptives` | Descriptivos de la muestra analítica por sexo |
-| `T2_parent_ame_*` | AME sobre tener hijos, M1 a M3, y modelo lineal de probabilidad |
-| `T3_nchild_ame_*` | AME sobre el número de hijos (Poisson) |
-| `T4_nchild_parents_ame_*` | AME sobre el número de hijos entre quienes tienen (Poisson truncado en cero) |
-| `T5_khb_*` | Descomposición KHB del paso de M2 a M3 |
-| `T6_sexdiff_*` | Diferencia entre mujeres y hombres en el AME (M2) |
-| `A1` a `A3` | Coeficientes completos (odds ratios y razones de tasas) |
-| `A4_robustness` | AME de M2 bajo las especificaciones alternativas |
-| `A5_khb_education` | Aporte de la educación (KHB): pasos de M1 a M2 y de M1 a M3 |
+**Las pocas señales que aparecen están en las mujeres.** Van en la dirección que plantea la segunda transición demográfica:
+- En la WVS, las mujeres de 18 a 24 años más posmaterialistas tienen menor probabilidad de tener hijos (−5,4 puntos porcentuales).
+- En Bicentenario, las estimaciones del número de hijos de las mujeres son negativas en todas las especificaciones.
+- Entre los hombres no hay señal en ninguna de las dos bases.
 
-Los sufijos `_w` y `_uw` indican estimación con y sin ponderador.
+**Pero son atisbos, no un hallazgo.**
+- No se repiten en ambas encuestas: el resultado de las mujeres jóvenes de la WVS no aparece en Bicentenario.
+- Casi nunca son significativos, y las pruebas conjuntas de variación por edad tampoco lo son.
+- En la WVS la señal se concentra en las más jóvenes y desaparece desde los 25 años. Si se confirmara, apuntaría a un tema de calendario (postergar los hijos) más que a no tenerlos.
+
+**Lo estructural pesa mucho más que los valores.**
+- La situación de pareja es por lejos el factor más asociado a tener hijos: las personas solteras tienen entre 2% y 6% de las odds de quienes están casadas, en ambas bases y en ambos sexos.
+- Entre las mujeres, la educación alta reduce las odds de tener hijos a la mitad o menos.
+- Al comparar personas con la misma situación de pareja, la asociación de los valores se corre hacia arriba. En la WVS, la descomposición KHB muestra que ese movimiento viene sobre todo de la soltería (63% del cambio en hombres y 84% en mujeres; en ellas el cambio es significativo). No significa que las personas posmaterialistas tengan más hijos: es el efecto de comparar dentro de una misma situación de pareja, que además puede ser consecuencia de tener hijos.
+
+**Por confirmar: el papel de la educación.** En Bicentenario, entre las mujeres, la asociación total cercana a cero esconde dos fuerzas que se compensan:
+- Una vía negativa a través de la educación: las mujeres más liberales tienen más educación, y las más educadas tienen hijos con menos frecuencia.
+- Una asociación positiva al comparar mujeres con la misma educación.
+
+Falta ver si este patrón se repite en la WVS.
+
+En síntesis, los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras: en Chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
 
 ## Notas de armonización
 
@@ -174,9 +183,3 @@ Los sufijos `_w` y `_uw` indican estimación con y sin ponderador.
 - El archivo original de 2009 trae 249 filas vacías, que se eliminan.
 - Educación (3 niveles) y situación de pareja (4 categorías) se armonizan con las mismas categorías que en la WVS.
 - Las olas 2016 a 2023 no preguntan por hijos propios. 2024 sí pregunta y trae los ítems de valores, pero no se incluye en esta versión. 2025 pregunta por hijos pero no trae los ítems de valores.
-
-## Referencias
-
-- Karlson, K. B., Holm, A., y Breen, R. (2012). Comparing regression coefficients between same-sample nested models using logit and probit: A new method. *Sociological Methodology*, 42(1), 286-313.
-- Mood, C. (2010). Logistic regression: Why we cannot do what we think we can do, and what we can do about it. *European Sociological Review*, 26(1), 67-82.
-- Santos Silva, J. M. C., y Tenreyro, S. (2006). The log of gravity. *The Review of Economics and Statistics*, 88(4), 641-658.
