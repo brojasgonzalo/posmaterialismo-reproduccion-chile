@@ -11,20 +11,6 @@ Las bases no están en el repositorio.
 - **World Values Survey**, archivo longitudinal, Chile, olas 1990, 1996, 2000, 2006, 2012 y 2018. Disponible en [worldvaluessurvey.org](https://www.worldvaluessurvey.org).
 - **Encuesta Bicentenario UC**, archivos anuales de 2006, 2008, 2009, 2011, 2012, 2013 y 2014 (las olas que preguntan por hijos). Disponible en [encuestabicentenario.uc.cl](https://encuestabicentenario.uc.cl).
 
-## Estructura
-
-```
-WVS/
-  analisis_wvs.do               análisis principal
-  figuras/
-  tablas/
-Bicentenario/
-  construir_bicentenario.do     arma la base desde los archivos anuales
-  analisis_bicentenario.do      réplica del análisis WVS
-  figuras/
-  tablas/
-```
-
 ## Medidas
 
 **Variable explicativa.** En la WVS, el índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre la muestra analítica. El índice de 4 ítems (Y002) se usa como prueba de robustez.
@@ -38,7 +24,7 @@ La Encuesta Bicentenario no incluye la batería de Inglehart, así que la répli
 
 ## Modelos
 
-Se estiman tres modelos, siempre sobre la misma muestra:
+Tres modelos, siempre sobre la misma muestra:
 
 | Modelo | Covariables |
 |---|---|
