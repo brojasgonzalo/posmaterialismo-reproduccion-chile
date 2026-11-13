@@ -163,9 +163,29 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
 
 **Parte de la asociación negativa pasa por la educación.** Es el resultado más consistente del análisis: aparece en ambas encuestas, en ambos sexos y con y sin ponderador.
 - Las personas más posmaterialistas o más liberales tienen más educación, y las más educadas tienen menos hijos. La descomposición KHB del paso de M1 a M2 muestra que esa vía es negativa en los 16 casos (2 encuestas, 2 resultados, 2 sexos, con y sin ponderador) y significativa en 15. Es más fuerte entre las mujeres.
-- En la WVS, antes de considerar la educación, las mujeres más posmaterialistas tienen menor probabilidad de tener hijos (significativo con ponderador). Entre la mitad y dos tercios de esa asociación se debe a diferencias educativas, y lo que queda deja de ser significativo.
+- Antes de considerar la educación, la asociación negativa en las mujeres es significativa en dos casos: tener hijos en la WVS (−13,9% en las odds) y número de hijos en Bicentenario (−3,9%). En ambos, alrededor de la mitad o más de esa asociación se debe a diferencias educativas, y lo que queda deja de ser significativo.
 - Al comparar personas con la misma educación, la asociación de los valores queda cerca de cero y en ningún caso es significativa. En Bicentenario, entre las mujeres, incluso se vuelve levemente positiva.
 - En el paso completo de M1 a M3, la educación explica entre un quinto y la mitad del cambio; el resto corresponde sobre todo a la situación de pareja.
+
+| Encuesta | Resultado | Sexo | Total, sin considerar educación | Neta de educación | Vía educación |
+|---|---|---|---|---|---|
+| WVS | Tener hijos | Hombres | −1,7% | +3,0% | −4,6%*** |
+| WVS | Tener hijos | Mujeres | −13,9%* | −7,8% | −6,5%*** |
+| WVS | N° de hijos | Hombres | +0,8% | +1,9% | −1,1%*** |
+| WVS | N° de hijos | Mujeres | −2,5% | −0,2% | −2,3%*** |
+| Bicentenario | Tener hijos | Hombres | −3,8% | +0,3% | −4,1%** |
+| Bicentenario | Tener hijos | Mujeres | −0,9% | +7,4% | −7,7%*** |
+| Bicentenario | N° de hijos | Hombres | −1,5% | +0,0% | −1,6%*** |
+| Bicentenario | N° de hijos | Mujeres | −3,9%** | −1,6% | −2,3%*** |
+
+*Lectura de la tabla.*
+- Cada celda es el cambio porcentual asociado a una desviación estándar más en la medida de valores: en las odds de tener hijos o en el número esperado de hijos.
+- **Total:** modelo con edad y ola (M1), llevado con KHB a la misma escala que el modelo con educación.
+- **Neta de educación:** modelo M2.
+- **Vía educación:** la diferencia entre ambas.
+- En escala logarítmica, total = neta + vía; en porcentajes la suma es aproximada.
+- Estimaciones con ponderador. * p<0,05, ** p<0,01, *** p<0,001.
+- Las versiones sin ponderar y la descomposición de M1 a M3 están en las tablas A5 de cada carpeta.
 
 Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
 
