@@ -171,17 +171,10 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
 
 <sub>Fuente: elaboración propia a partir de la World Values Survey (Chile, 1990-2018) y la Encuesta Bicentenario UC (2006-2014). Descomposición KHB entre los modelos M1 (edad, edad al cuadrado y ola) y M2 (M1 + educación); logit para tener hijos y Poisson para número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años, estimaciones ponderadas. * p<0,05, ** p<0,01, *** p<0,001.</sub>
 
-*Lectura de la tabla.*
-- Cada celda es el cambio porcentual asociado a una desviación estándar más en la medida de valores: en las odds de tener hijos o en el número esperado de hijos.
-- **Total:** modelo con edad y ola (M1), llevado con KHB a la misma escala que el modelo con educación.
-- **Neta de educación:** modelo M2.
-- **Vía educación:** la diferencia entre ambas.
-- En escala logarítmica, total = neta + vía; en porcentajes la suma es aproximada.
-- Las versiones sin ponderar y la descomposición de M1 a M3 están en las tablas A5 de cada carpeta.
 
 Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
 
-En síntesis, los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras: en Chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
+los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras. En chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
 
 ## Notas de armonización
 
