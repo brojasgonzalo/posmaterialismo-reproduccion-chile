@@ -1,4 +1,4 @@
-# Posmaterialismo y comportamiento reproductivo en Chile
+# Valores a la sombra de estructuras: Posmaterialismo y comportamiento reproductivo en Chile
 
 ## Idea general
 
