@@ -66,14 +66,7 @@ Pruebas de robustez:
 - número de hijos con tope en 5 (Bicentenario)
 - M3 con y sin ponderar
 
-## Figuras
-
-**Cómo leer las figuras 2 y 3.**
-- Cada punto es el efecto marginal promedio (AME) de subir una desviación estándar la medida de valores, comparando personas de igual edad, ola y educación (modelo M2).
-- La línea horizontal o vertical que acompaña al punto es su intervalo de confianza al 95%. Si cruza la línea punteada del cero, la asociación no se distingue de cero.
-- El panel izquierdo está en probabilidad de tener hijos: 0.01 equivale a 1 punto porcentual.
-- El panel derecho está en número esperado de hijos: 0.05 equivale a cinco centésimas de hijo.
-- Azul con círculo son hombres; naranja con rombo, mujeres.
+## Resultados
 
 ### World Values Survey
 
