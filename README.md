@@ -81,6 +81,8 @@ Pruebas de robustez:
 
 ![Índice de posmaterialismo por ola, según tenencia de hijos](WVS/figuras/F1_postmat_by_parenthood.png)
 
+<sub>Fuente: elaboración propia a partir de la World Values Survey, Chile, olas 1990-2018. Promedios ponderados del índice de posmaterialismo de 12 ítems; hombres y mujeres de 18 a 59 años.</sub>
+
 Promedio del índice de 12 ítems (0-5) en cada ola, entre quienes tienen hijos (línea continua) y quienes no (línea punteada), con ponderador.
 - Entre los hombres, quienes no tienen hijos tienen un índice más alto en todas las olas. Entre las mujeres pasa lo mismo en todas las olas salvo 2012.
 - La brecha es bruta: quienes no tienen hijos son en promedio más jóvenes, y la figura no descuenta la edad. Eso lo hacen los modelos.
@@ -89,6 +91,8 @@ Promedio del índice de 12 ítems (0-5) en cada ola, entre quienes tienen hijos 
 **Figura 2. Asociación por tramo de edad**
 
 ![AME del posmaterialismo por tramo de edad](WVS/figuras/F2_tempo_age_w.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, Chile, 1990-2018. Efectos marginales promedio del modelo M2 (logit para tener hijos, Poisson para número de hijos) con interacción entre posmaterialismo y tramo de edad; controles de edad, ola y educación. Estimaciones ponderadas, intervalos de confianza al 95%.</sub>
 
 AME por tramo de edad, de un modelo M2 que interactúa la medida de valores con el tramo de edad. Si el posmaterialismo atrasara la llegada de los hijos sin cambiar cuántos se tienen al final, se esperaría una asociación negativa en los tramos jóvenes que se apaga en los mayores.
 - Solo dos estimaciones se distinguen de cero, ambas en mujeres.
@@ -103,6 +107,8 @@ Versión sin ponderar: [F2_tempo_age_uw.png](WVS/figuras/F2_tempo_age_uw.png).
 
 ![AME del posmaterialismo bajo especificaciones alternativas](WVS/figuras/F3_robustness.png)
 
+<sub>Fuente: elaboración propia a partir de la World Values Survey, Chile, 1990-2018. Efectos marginales promedio de los modelos M2 (y M3 donde se indica), logit para tener hijos y Poisson para número de hijos, bajo especificaciones alternativas. Intervalos de confianza al 95%.</sub>
+
 Cada fila es una forma distinta de estimar M2; la primera es la especificación principal.
 - Ninguna de las 44 estimaciones es significativa al 5%.
 - Los intervalos descartan asociaciones grandes. Por cada desviación estándar, el efecto no pasa de unos ±2,5 puntos porcentuales en la probabilidad de tener hijos ni de alrededor de una décima de hijo.
@@ -116,6 +122,8 @@ Cada fila es una forma distinta de estimar M2; la primera es la especificación 
 
 ![Índice de valores familiares por año, según tenencia de hijos](Bicentenario/figuras/F1_values_by_parenthood_indice.png)
 
+<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Promedios ponderados del índice de valores familiares liberales (matrimonio homosexual, convivencia y aborto); hombres y mujeres de 18 a 59 años.</sub>
+
 Promedio del índice de valores familiares liberales (z) en los años que lo tienen (2006, 2008, 2011, 2013 y 2014), con ponderador.
 - Quienes no tienen hijos son más liberales en todos los años.
 - Ambos grupos se liberalizan en el período, sobre todo entre 2011 y 2013.
@@ -126,6 +134,8 @@ Promedio del índice de valores familiares liberales (z) en los años que lo tie
 
 ![AME de la medida de valores por tramo de edad](Bicentenario/figuras/F2_tempo_age_indice_w.png)
 
+<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Efectos marginales promedio del modelo M2 (logit para tener hijos, Poisson para número de hijos) con interacción entre el índice de valores y tramo de edad; controles de edad, año de encuesta y educación. Estimaciones ponderadas, intervalos de confianza al 95%.</sub>
+
 - Ninguna estimación por tramo de edad se distingue de cero, y las pruebas conjuntas tampoco son significativas (p entre 0,21 y 0,87).
 - No se replica la asociación negativa de las mujeres de 18 a 24 años que aparece en la WVS: en Bicentenario esa estimación es positiva (+2,5 puntos) y no significativa.
 
@@ -134,6 +144,8 @@ Versión sin ponderar: [F2_tempo_age_indice_uw.png](Bicentenario/figuras/F2_temp
 **Figura 3. Robustez**
 
 ![AME de la medida de valores bajo especificaciones alternativas](Bicentenario/figuras/F3_robustness_indice.png)
+
+<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Efectos marginales promedio de los modelos M2 (y M3 donde se indica), logit para tener hijos y Poisson para número de hijos, bajo especificaciones alternativas. Intervalos de confianza al 95%.</sub>
 
 Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenario.
 - En la especificación principal ninguna estimación se distingue de cero. Hombres: 0,0 puntos en la probabilidad de tener hijos y +0,001 hijos. Mujeres: +0,8 puntos y −0,03 hijos.
@@ -178,21 +190,15 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
 | Bicentenario | N° de hijos | Hombres | −1,5% | +0,0% | −1,6%*** |
 | Bicentenario | N° de hijos | Mujeres | −3,9%** | −1,6% | −2,3%*** |
 
+<sub>Fuente: elaboración propia a partir de la World Values Survey (Chile, 1990-2018) y la Encuesta Bicentenario UC (2006-2014). Descomposición KHB entre los modelos M1 (edad, edad al cuadrado y ola) y M2 (M1 + educación); logit para tener hijos y Poisson para número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años, estimaciones ponderadas. * p<0,05, ** p<0,01, *** p<0,001.</sub>
+
 *Lectura de la tabla.*
 - Cada celda es el cambio porcentual asociado a una desviación estándar más en la medida de valores: en las odds de tener hijos o en el número esperado de hijos.
 - **Total:** modelo con edad y ola (M1), llevado con KHB a la misma escala que el modelo con educación.
 - **Neta de educación:** modelo M2.
 - **Vía educación:** la diferencia entre ambas.
 - En escala logarítmica, total = neta + vía; en porcentajes la suma es aproximada.
-- Estimaciones con ponderador. * p<0,05, ** p<0,01, *** p<0,001.
 - Las versiones sin ponderar y la descomposición de M1 a M3 están en las tablas A5 de cada carpeta.
-
-*Modelos.*
-- **Tipo de modelo:** regresión logística para tener hijos y regresión de Poisson para el número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años se estiman por separado.
-- **M1:** medida de valores, edad, edad al cuadrado y efectos fijos de ola (WVS 1990-2018) o de año de encuesta (Bicentenario 2006-2014).
-- **M2:** M1 más educación en tres niveles.
-- **Medida de valores:** en la WVS, el índice de posmaterialismo de Inglehart de 12 ítems; en Bicentenario, el índice de valores familiares liberales (matrimonio homosexual, convivencia y aborto). Ambos estandarizados.
-- **Descomposición:** método KHB (Karlson, Holm y Breen, 2012), con educación como variable que se descompone y edad y ola como controles comunes a ambos modelos.
 
 Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
 
