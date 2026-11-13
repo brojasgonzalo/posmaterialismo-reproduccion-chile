@@ -187,6 +187,13 @@ Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenari
 - Estimaciones con ponderador. * p<0,05, ** p<0,01, *** p<0,001.
 - Las versiones sin ponderar y la descomposición de M1 a M3 están en las tablas A5 de cada carpeta.
 
+*Modelos.*
+- **Tipo de modelo:** regresión logística para tener hijos y regresión de Poisson para el número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años se estiman por separado.
+- **M1:** medida de valores, edad, edad al cuadrado y efectos fijos de ola (WVS 1990-2018) o de año de encuesta (Bicentenario 2006-2014).
+- **M2:** M1 más educación en tres niveles.
+- **Medida de valores:** en la WVS, el índice de posmaterialismo de Inglehart de 12 ítems; en Bicentenario, el índice de valores familiares liberales (matrimonio homosexual, convivencia y aborto). Ambos estandarizados.
+- **Descomposición:** método KHB (Karlson, Holm y Breen, 2012), con educación como variable que se descompone y edad y ola como controles comunes a ambos modelos.
+
 Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
 
 En síntesis, los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras: en Chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
