@@ -2,20 +2,17 @@
 
 ## Idea general
 
-La teoría de la segunda transición demográfica plantea que los valores orientados a la autonomía y la autorrealización compiten con tener hijos. Este análisis explora, de forma correlacional, si en Chile el posmaterialismo (en el sentido de Inglehart) se asocia con tener hijos y con cuántos hijos se tiene. La estimación principal usa la World Values Survey (1990-2018) y se replica con la Encuesta Bicentenario UC (2006-2014), en hombres y mujeres de 18 a 59 años.
+La teoría de la segunda transición demográfica plantea que los valores orientados a la autonomía y la autorrealización compiten con tener hijos. Este análisis explora, de forma correlacional, si en Chile el posmaterialismo (en el sentido de Inglehart) se asocia con tener hijos y con cuántos hijos se tiene. Usa la World Values Survey (1990-2018), en hombres y mujeres de 18 a 59 años. Aparte se hizo un análisis para Chile con la Encuesta Bicentenario UC (2006-2014), que está en [Bicentenario/](Bicentenario/).
 
 ## Datos
 
 Las bases no están en el repositorio.
 
 - **World Values Survey**, archivo longitudinal, Chile, olas 1990, 1996, 2000, 2006, 2012 y 2018. Disponible en [worldvaluessurvey.org](https://www.worldvaluessurvey.org).
-- **Encuesta Bicentenario UC**, archivos anuales de 2006, 2008, 2009, 2011, 2012, 2013 y 2014 (las olas que preguntan por hijos). Disponible en [encuestabicentenario.uc.cl](https://encuestabicentenario.uc.cl).
 
 ## Medidas
 
-**Variable explicativa.** En la WVS, el índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre la muestra analítica. El índice de 4 ítems (Y002) se usa como prueba de robustez.
-
-La Encuesta Bicentenario no incluye la batería de Inglehart, así que la réplica es conceptual: usa un índice de actitudes asociadas a la segunda transición demográfica. Es el promedio de los puntajes z de tres ítems: matrimonio homosexual, convivencia sin matrimonio y derecho al aborto (olas 2006, 2008, 2011, 2013 y 2014). La alternativa es usar solo el ítem de aborto, disponible en las 7 olas. 
+**Variable explicativa.** El índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre la muestra analítica. El índice de 4 ítems (Y002) se usa como prueba de robustez.
 
 **Variables dependientes.**
 - Tiene hijos (logit).
@@ -30,7 +27,7 @@ Tres modelos, siempre sobre la misma muestra:
 |---|---|
 | M1 | edad, edad al cuadrado, efectos fijos de ola |
 | M2 | M1 + educación |
-| M3 | M2 + situación de pareja, empleo, vivir con los padres e ingreso subjetivo (WVS) o nivel socioeconómico (Bicentenario) |
+| M3 | M2 + situación de pareja, empleo, vivir con los padres e ingreso subjetivo |
 
 Las variables que se suman en M3 pueden ser consecuencia de tener hijos, por lo que M3 se lee como una asociación condicional y no como un modelo "con controles".
 
@@ -43,13 +40,12 @@ Las variables que se suman en M3 pueden ser consecuencia de tener hijos, por lo 
 Pruebas de robustez:
 - sin ponderar
 - modelo lineal
-- excluyendo 1990 (WVS) o 2014 (Bicentenario)
+- excluyendo 1990
 - edad en años simples
 - efectos fijos de cohorte de nacimiento
-- solo localidades de 20.000 habitantes o más (WVS)
+- solo localidades de 20.000 habitantes o más
 - edades de 25 a 59
 - medida alternativa de valores
-- número de hijos con tope en 5 (Bicentenario)
 - M3 con y sin ponderar
 
 ## Resultados
@@ -95,81 +91,37 @@ Cada fila es una forma distinta de estimar M2; la primera es la especificación 
 - Entre las mujeres, la leve asociación negativa con tener hijos desaparece al excluir a las menores de 25 años, en línea con la figura 2.
 - Las filas de M3 corren las estimaciones hacia valores positivos. Es el efecto de comparar personas con la misma situación de pareja (ver tabla T5).
 
-### Encuesta Bicentenario
-
-**Figura 1. Valores familiares según si la persona tiene hijos**
-
-![Índice de valores familiares por año, según tenencia de hijos](Bicentenario/figuras/F1_values_by_parenthood_indice.png)
-
-<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Promedios ponderados del índice de valores familiares liberales (matrimonio homosexual, convivencia y aborto); hombres y mujeres de 18 a 59 años.</sub>
-
-Promedio del índice de valores familiares liberales (z) en los años que lo tienen (2006, 2008, 2011, 2013 y 2014), con ponderador.
-- Quienes no tienen hijos son más liberales en todos los años.
-- Ambos grupos se liberalizan en el período, sobre todo entre 2011 y 2013.
-- Entre las mujeres la brecha se cierra en 2014; entre los hombres se amplía hacia el final.
-- Igual que en la WVS, la brecha es bruta y no descuenta la edad.
-
-**Figura 2. Asociación por tramo de edad**
-
-![AME de la medida de valores por tramo de edad](Bicentenario/figuras/F2_tempo_age_indice_w.png)
-
-<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Efectos marginales promedio del modelo M2 (logit para tener hijos, Poisson para número de hijos) con interacción entre el índice de valores y tramo de edad; controles de edad, año de encuesta y educación. Estimaciones ponderadas, intervalos de confianza al 95%.</sub>
-
-- Ninguna estimación por tramo de edad se distingue de cero, y las pruebas conjuntas tampoco son significativas (p entre 0,21 y 0,87).
-- No se replica la asociación negativa de las mujeres de 18 a 24 años que aparece en la WVS: en Bicentenario esa estimación es positiva (+2,5 puntos) y no significativa.
-
-Versión sin ponderar: [F2_tempo_age_indice_uw.png](Bicentenario/figuras/F2_tempo_age_indice_uw.png).
-
-**Figura 3. Robustez**
-
-![AME de la medida de valores bajo especificaciones alternativas](Bicentenario/figuras/F3_robustness_indice.png)
-
-<sub>Fuente: elaboración propia a partir de la Encuesta Bicentenario UC, 2006-2014. Efectos marginales promedio de los modelos M2 (y M3 donde se indica), logit para tener hijos y Poisson para número de hijos, bajo especificaciones alternativas. Intervalos de confianza al 95%.</sub>
-
-Misma lógica que la figura 3 de la WVS, con la medida de valores de Bicentenario.
-- En la especificación principal ninguna estimación se distingue de cero. Hombres: 0,0 puntos en la probabilidad de tener hijos y +0,001 hijos. Mujeres: +0,8 puntos y −0,03 hijos.
-- Solo dos de las 42 estimaciones son significativas al 5%, ambas en mujeres:
-  - con M3 sin ponderar, la probabilidad de tener hijos (+1,3 puntos);
-  - con la medida alternativa (solo aborto), el número de hijos (−0,06).
-- En el número de hijos, las estimaciones de las mujeres son negativas en todas las especificaciones (entre −0,01 y −0,06), aunque casi nunca significativas.
-
 ## Conclusiones
 
-**No hay una asociación robusta entre valores y comportamiento reproductivo.** En ninguna de las dos encuestas el posmaterialismo (WVS) ni los valores familiares liberales (Bicentenario) se asocian de forma consistente con tener hijos o con cuántos se tienen. Las estimaciones principales están cerca de cero, y los intervalos descartan asociaciones grandes: a lo más unos 2,5 puntos porcentuales en la probabilidad de tener hijos y alrededor de una décima de hijo por cada desviación estándar.
+**No hay una asociación robusta entre valores y comportamiento reproductivo.** El posmaterialismo no se asocia de forma consistente con tener hijos ni con cuántos se tienen. Las estimaciones principales están cerca de cero, y los intervalos descartan asociaciones grandes: a lo más unos 2,5 puntos porcentuales en la probabilidad de tener hijos y alrededor de una décima de hijo por cada desviación estándar.
 
 **Las pocas señales que aparecen están en las mujeres.** Van en la dirección que plantea la segunda transición demográfica:
-- En la WVS, las mujeres de 18 a 24 años más posmaterialistas tienen menor probabilidad de tener hijos (−5,4 puntos porcentuales).
-- En Bicentenario, las estimaciones del número de hijos de las mujeres son negativas en todas las especificaciones.
-- Entre los hombres no hay señal en ninguna de las dos bases.
+- Las mujeres de 18 a 24 años más posmaterialistas tienen menor probabilidad de tener hijos (−5,4 puntos porcentuales).
+- Entre los hombres no hay señal.
 
 **Pero son atisbos, no un hallazgo.**
-- No se repiten en ambas encuestas: el resultado de las mujeres jóvenes de la WVS no aparece en Bicentenario.
 - Casi nunca son significativos, y las pruebas conjuntas de variación por edad tampoco lo son.
-- En la WVS la señal se concentra en las más jóvenes y desaparece desde los 25 años. Si se confirmara, apuntaría a un tema de calendario (postergar los hijos) más que a no tenerlos.
+- La señal se concentra en las más jóvenes y desaparece desde los 25 años. Si se confirmara, apuntaría a un tema de calendario (postergar los hijos) más que a no tenerlos.
 
 **Lo estructural pesa mucho más que los valores.**
-- La situación de pareja es por lejos el factor más asociado a tener hijos: las personas solteras tienen entre 2% y 6% de las odds de quienes están casadas, en ambas bases y en ambos sexos.
+- La situación de pareja es por lejos el factor más asociado a tener hijos: las personas solteras tienen 2% (hombres) y 6% (mujeres) de las odds de quienes están casadas.
 - Entre las mujeres, la educación alta reduce las odds de tener hijos a la mitad o menos.
-- Al comparar personas con la misma situación de pareja, la asociación de los valores se corre hacia arriba. En la WVS, la descomposición KHB muestra que ese movimiento viene sobre todo de la soltería (63% del cambio en hombres y 84% en mujeres; en ellas el cambio es significativo). No significa que las personas posmaterialistas tengan más hijos: es el efecto de comparar dentro de una misma situación de pareja, que además puede ser consecuencia de tener hijos.
+- Al comparar personas con la misma situación de pareja, la asociación de los valores se corre hacia arriba. La descomposición KHB muestra que ese movimiento viene sobre todo de la soltería (63% del cambio en hombres y 84% en mujeres; en ellas el cambio es significativo). No significa que las personas posmaterialistas tengan más hijos: es el efecto de comparar dentro de una misma situación de pareja, que además puede ser consecuencia de tener hijos.
 
-**Parte de la asociación negativa pasa por la educación.** Es el resultado más consistente del análisis: aparece en ambas encuestas, en ambos sexos y con y sin ponderador.
-- Las personas más posmaterialistas o más liberales tienen más educación, y las más educadas tienen menos hijos. La descomposición KHB del paso de M1 a M2 muestra que esa vía es negativa en los 16 casos (2 encuestas, 2 resultados, 2 sexos, con y sin ponderador) y significativa en 15. Es más fuerte entre las mujeres.
-- Antes de considerar la educación, la asociación negativa en las mujeres es significativa en dos casos: tener hijos en la WVS (−13,9% en las odds) y número de hijos en Bicentenario (−3,9%). En ambos, alrededor de la mitad o más de esa asociación se debe a diferencias educativas, y lo que queda deja de ser significativo.
-- Al comparar personas con la misma educación, la asociación de los valores queda cerca de cero y en ningún caso es significativa. En Bicentenario, entre las mujeres, incluso se vuelve levemente positiva.
-- En el paso completo de M1 a M3, la educación explica entre un quinto y la mitad del cambio; el resto corresponde sobre todo a la situación de pareja.
+**Parte de la asociación negativa pasa por la educación.** Es el resultado más consistente del análisis: aparece en ambos sexos, en ambos resultados y con y sin ponderador.
+- Las personas más posmaterialistas tienen más educación, y las más educadas tienen menos hijos. La descomposición KHB del paso de M1 a M2 muestra que esa vía es negativa y significativa en los 8 casos (2 resultados, 2 sexos, con y sin ponderador). Es más fuerte entre las mujeres.
+- Antes de considerar la educación, la asociación negativa en las mujeres es significativa en un caso: tener hijos (−13,9% en las odds). Casi la mitad de esa asociación se debe a diferencias educativas, y lo que queda deja de ser significativo.
+- Al comparar personas con la misma educación, la asociación de los valores queda cerca de cero y en ningún caso es significativa.
+- En el paso completo de M1 a M3, la educación explica entre un quinto y dos quintos del cambio; el resto corresponde sobre todo a la situación de pareja.
 
-| Encuesta | Resultado | Sexo | Total, sin considerar educación | Neta de educación | Vía educación |
-|---|---|---|---|---|---|
-| WVS | Tener hijos | Hombres | −1,7% | +3,0% | −4,6%*** |
-| WVS | Tener hijos | Mujeres | −13,9%* | −7,8% | −6,5%*** |
-| WVS | N° de hijos | Hombres | +0,8% | +1,9% | −1,1%*** |
-| WVS | N° de hijos | Mujeres | −2,5% | −0,2% | −2,3%*** |
-| Bicentenario | Tener hijos | Hombres | −3,8% | +0,3% | −4,1%** |
-| Bicentenario | Tener hijos | Mujeres | −0,9% | +7,4% | −7,7%*** |
-| Bicentenario | N° de hijos | Hombres | −1,5% | +0,0% | −1,6%*** |
-| Bicentenario | N° de hijos | Mujeres | −3,9%** | −1,6% | −2,3%*** |
+| Resultado | Sexo | Total, sin considerar educación | Neta de educación | Vía educación |
+|---|---|---|---|---|
+| Tener hijos | Hombres | −1,7% | +3,0% | −4,6%*** |
+| Tener hijos | Mujeres | −13,9%* | −7,8% | −6,5%*** |
+| N° de hijos | Hombres | +0,8% | +1,9% | −1,1%*** |
+| N° de hijos | Mujeres | −2,5% | −0,2% | −2,3%*** |
 
-<sub>Fuente: elaboración propia a partir de la World Values Survey (Chile, 1990-2018) y la Encuesta Bicentenario UC (2006-2014). Descomposición KHB entre los modelos M1 (edad, edad al cuadrado y ola) y M2 (M1 + educación); logit para tener hijos y Poisson para número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años, estimaciones ponderadas. * p<0,05, ** p<0,01, *** p<0,001.</sub>
+<sub>Fuente: elaboración propia a partir de la World Values Survey (Chile, 1990-2018). Descomposición KHB entre los modelos M1 (edad, edad al cuadrado y ola) y M2 (M1 + educación); logit para tener hijos y Poisson para número de hijos, con errores estándar robustos. Hombres y mujeres de 18 a 59 años, estimaciones ponderadas. * p<0,05, ** p<0,01, *** p<0,001.</sub>
 
 
 Esta descomposición describe; no prueba mediación causal. Lo más plausible es que la educación anteceda tanto a los valores como a los hijos, y en ese caso hay que leerla como un factor de confusión.
@@ -254,13 +206,6 @@ Otras salidas: [AME antes y ahora por país](all_countries/figuras/H2_ame_before
 - Las muestras de 1990 a 2006 solo incluyen localidades de 20.000 habitantes o más; las de 2012 y 2018 incluyen localidades más pequeñas.
 - El número de hijos tiene tope en "5 o más".
 - El ponderador S017 vale 1 para todos los casos en 1990 y 2012.
-
-**Encuesta Bicentenario**
-- En 2011 y 2012, la pregunta por número de hijos se salta a quienes no tienen hijos. Esos casos se codifican como 0; tienen el perfil de las personas sin hijos de 2008 y 2013.
-- En 2014 solo se pregunta si tiene hijos (no cuántos) y no se pregunta la actividad del entrevistado. El empleo lleva una categoría "no preguntado" para 2014, que queda absorbida por el efecto fijo de esa ola.
-- El archivo original de 2009 trae 249 filas vacías, que se eliminan.
-- Educación (3 niveles) y situación de pareja (4 categorías) se armonizan con las mismas categorías que en la WVS.
-- Las olas 2016 a 2023 no preguntan por hijos propios. 2024 sí pregunta y trae los ítems de valores, pero no se incluye en esta versión. 2025 pregunta por hijos pero no trae los ítems de valores.
 
 **Todos los países**
 - Se usa el archivo longitudinal de la WVS (1981-2022, v5.0) sin la EVS, por lo que Europa occidental tiene pocos países.
