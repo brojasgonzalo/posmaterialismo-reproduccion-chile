@@ -176,6 +176,77 @@ Esta descomposición describe; no prueba mediación causal. Lo más plausible es
 
 los resultados son coherentes con la idea de que los valores operan a la sombra de las estructuras. En chile, quién tiene hijos y cuántos depende sobre todo de la situación de pareja y de la educación, y los valores aportan, a lo más, matices de calendario entre las mujeres jóvenes.
 
+## Todos los países de la WVS
+
+El mismo diseño se aplicó a todos los países de la WVS (archivo longitudinal, olas 1989-2022). Se estima país por país y se resume por región con meta-análisis de efectos aleatorios. Además se agregaron tres normas sobre los hijos que la WVS pregunta en distintos períodos. Los do-files están en [all_countries/](all_countries/): `analisis_comparado.do` (tener hijos y número de hijos), `normas_hijos.do` (normas) y `blups_continentes.do` (resumen por región).
+
+### Tener hijos y número de hijos
+
+97 países en hombres y 98 en mujeres. Mismos modelos M1 a M3 que en Chile.
+
+- **Promedio de los países.** En M2, una desviación estándar más de posmaterialismo va con 0,8 puntos menos de probabilidad de tener hijos entre los hombres y 1,2 entre las mujeres, y con 0,021 y 0,032 hijos menos. Son asociaciones pequeñas pero distintas de cero, y caen dentro del rango que las estimaciones de Chile no alcanzaban a descartar.
+- **De M1 a M3 la asociación se achica.** Entre las mujeres, en tener hijos pasa de −1,8 puntos (M1) a −1,2 (M2) y −0,4 (M3); en número de hijos, de −0,056 a −0,032 y −0,013. Sin ponderador los resultados son prácticamente iguales.
+- **País por país, pocas estimaciones son significativas.** En M2, entre 13 y 26 países por resultado y sexo tienen una asociación negativa significativa, y a lo más 3 una positiva.
+- **Regiones.** La asociación es más fuerte en Europa occidental y los países anglosajones (tener hijos: −2,2 puntos en hombres y −2,0 en mujeres) y en Medio Oriente y norte de África. En África subsahariana desaparece; entre los hombres incluso es positiva para tener hijos (+1,0 puntos). América Latina está cerca del promedio entre los hombres y algo por sobre él entre las mujeres.
+- **Chile está entre los países con la asociación más débil.** Ninguna de sus cuatro estimaciones de M2 es significativa. En número de hijos de los hombres es positiva (+0,029; puesto 87 de 97, de más negativo a más positivo).
+- **La vía por educación se repite en casi todas partes.** La descomposición KHB de M1 a M2 es negativa en 72 a 89 países según resultado y sexo, y significativa en 26 a 53, más a menudo entre las mujeres. En Chile es significativa en los cuatro casos. El resultado más consistente de Chile es un patrón general.
+- **Calendario.** En un modelo conjunto con efectos fijos de país-ola, la asociación entre las mujeres es negativa hasta los 39 años y se apaga desde los 40 (tener hijos: −2,5 puntos entre los 18 y 24 años, −0,8 entre los 35 y 39, cero entre los 50 y 59). Entre los hombres es negativa entre los 25 y 39 años y se reduce después. El patrón apunta más a postergar los hijos que a no tenerlos, en línea con la señal de las mujeres jóvenes en Chile.
+- **Características de los países.** En la meta-regresión de tener hijos, la asociación es más negativa donde hay más educación superior. Considerado eso, ni el nivel de posmaterialismo del país ni su fecundidad agregan. En número de hijos, las características de los países no explican nada.
+
+**Figura 1. Asociación con el número de hijos por tramo de edad**
+
+![AME del posmaterialismo sobre el número de hijos por tramo de edad, todos los países](all_countries/figuras/F4_tempo_regions_nchild.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Efectos marginales promedio del posmaterialismo (1 DE) por tramo de edad; Poisson con efectos fijos de país-ola (Chile: de ola), edad, edad al cuadrado y educación. Hombres y mujeres de 18 a 59 años, estimaciones ponderadas, intervalos de confianza al 95%.</sub>
+
+Otras figuras: estimaciones por país ([hijos, hombres](all_countries/figuras/F1_forest_parent_men.png), [hijos, mujeres](all_countries/figuras/F1_forest_parent_women.png), [n° de hijos, hombres](all_countries/figuras/F1_forest_nchild_men.png), [n° de hijos, mujeres](all_countries/figuras/F1_forest_nchild_women.png)), vía por educación ([hijos, hombres](all_countries/figuras/F3_khb_education_parent_men.png), [hijos, mujeres](all_countries/figuras/F3_khb_education_parent_women.png), [n° de hijos, hombres](all_countries/figuras/F3_khb_education_nchild_men.png), [n° de hijos, mujeres](all_countries/figuras/F3_khb_education_nchild_women.png)) y [tramos de edad para tener hijos](all_countries/figuras/F4_tempo_regions_parent.png). Tablas en [all_countries/tablas/](all_countries/tablas/) (T1 a T3, A1 y A2).
+
+### Normas sobre los hijos
+
+- **Antes (1989-2004):** ideal de hijos (D017, 0-10) y "una mujer necesita tener hijos para realizarse" (D019, sí o no).
+- **Ahora (2017-2022):** "tener hijos es un deber con la sociedad" (D026_03), de acuerdo o muy de acuerdo.
+
+63 países por medida, 38 con las tres; Chile está en todas. Hombres y mujeres juntos, M2, con sexo como control.
+
+**Homologación.** Las medidas no forman una escala.
+- Ideal y maternidad se preguntaron a las mismas personas, pero casi no se correlacionan (r = 0,09 dentro de cada país-ola; alfa = 0,17; en Chile r = 0,06).
+- El deber nunca se preguntó junto con las otras dos. Comparadas con variables que están en ambos períodos, maternidad y deber tienen un perfil parecido (más religiosidad, menos acuerdo con el aborto y, en el deber, más apoyo a la mujer dueña de casa). El ideal de hijos se asocia sobre todo con los hijos propios (r = 0,26).
+- Entre países la persistencia es alta: donde más se decía que la mujer necesita hijos es donde hoy más se dice que tener hijos es un deber (r = 0,72, 39 países).
+
+**Figura 2. Maternidad antes y deber ahora, por país**
+
+![Porcentaje que dice que la mujer necesita hijos (1989-2004) y que tener hijos es un deber (2017-2022), por país](all_countries/figuras/H1_levels_before_now.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Promedios ponderados por país; hombres y mujeres de 18 a 59 años.</sub>
+
+**Resultados.**
+- En el promedio de los países, una desviación estándar más de posmaterialismo va con 2,7 puntos menos de acuerdo con que la mujer necesita hijos y 1,6 menos con que tener hijos es un deber. Con el ideal de hijos la asociación es mínima y positiva (+0,013 hijos); con el número de hijos, negativa (−0,027).
+- La maternidad baja en todas las regiones, y las diferencias entre regiones son significativas (p = 0,003): de 4,7 puntos en Europa occidental y los países anglosajones a 1,5-1,8 en Asia del sur y sudeste y en Europa postcomunista. América Latina está en 3,7.
+- En el deber solo tres regiones se distinguen de cero (América Latina, Europa occidental y anglosajones, y Asia del sur y sudeste), y las diferencias entre regiones no son significativas (p = 0,09). La dispersión entre países de una misma región (DE de 2,3 puntos) es del tamaño de las distancias entre regiones.
+- Los países no mantienen su lugar de una asociación a otra: la asociación con la maternidad y la asociación con el deber no se correlacionan entre países (r = 0,20; p = 0,23; 38 países).
+- **Chile.** En la maternidad es el país latinoamericano donde menos baja. En el deber es el tercero más negativo de la región y el cuarto de los 63, aunque su estimación es imprecisa (−7,3 puntos, e.e. 2,4). En el ideal y en el número de hijos está cerca de cero.
+
+| Región | Necesita hijos (%) | Asociación | Deber (%) | Asociación |
+|---|---|---|---|---|
+| América Latina y el Caribe | 52 | −3,7*** [8] | 36 | −3,5*** [12] |
+| Europa occidental y anglosajones | 22 | −4,7*** [10] | 17 | −1,8* [9] |
+| Europa postcomunista y Asia central | 77 | −1,8*** [22] | 48 | 0,0 [11] |
+| Asia oriental | 63 | −3,0** [4] | 45 | −1,6 [7] |
+| Asia del sur y sudeste | 86 | −1,5* [7] | 69 | −1,8* [11] |
+| Medio Oriente y norte de África | 76 | −2,2** [7] | 68 | −0,6 [9] |
+| África subsahariana | 73 | −2,8** [5] | 77 | −0,8 [4] |
+| Chile | 62 | −2,1* (−2,5) | 36 | −7,3** (−5,3) |
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Porcentajes: promedio simple de los promedios ponderados de cada país. Asociación: cambio en puntos porcentuales por 1 DE de posmaterialismo, M2, hombres y mujeres, ponderado; promedio regional de una meta-regresión de efectos aleatorios (REML), número de países entre corchetes. Chile: estimación propia y BLUP entre paréntesis. * p<0,05, ** p<0,01, *** p<0,001.</sub>
+
+**Figura 3. Asociación por región y país**
+
+![AME del posmaterialismo por región, con el BLUP de cada país](all_countries/figuras/B_all.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Efectos marginales promedio del posmaterialismo (1 DE), M2, hombres y mujeres de 18 a 59 años, ponderado. Rombos negros: promedio de la región en una meta-regresión de efectos aleatorios (REML), con intervalo de confianza al 95%. Puntos: BLUP de cada país, es decir, su estimación acercada al promedio de la región según su precisión.</sub>
+
+Otras salidas: [AME antes y ahora por país](all_countries/figuras/H2_ame_before_now.png); tablas de homologación (TH), niveles (N1), asociación por región (N2 y N2b, esta última solo con los 38 países con las tres medidas), por país (A3) y BLUP (TB) en [all_countries/tablas/](all_countries/tablas/).
+
 ## Notas de armonización
 
 **WVS**
@@ -190,3 +261,11 @@ los resultados son coherentes con la idea de que los valores operan a la sombra 
 - El archivo original de 2009 trae 249 filas vacías, que se eliminan.
 - Educación (3 niveles) y situación de pareja (4 categorías) se armonizan con las mismas categorías que en la WVS.
 - Las olas 2016 a 2023 no preguntan por hijos propios. 2024 sí pregunta y trae los ítems de valores, pero no se incluye en esta versión. 2025 pregunta por hijos pero no trae los ítems de valores.
+
+**Todos los países**
+- Se usa el archivo longitudinal de la WVS (1981-2022, v5.0) sin la EVS, por lo que Europa occidental tiene pocos países.
+- Olas 2 a 7 (1989-2022). Un país entra en cada resultado si tiene al menos 300 casos por sexo.
+- El índice de posmaterialismo se estandariza sobre todos los países y olas, para que una desviación estándar sea la misma unidad en todos.
+- El ponderador S017 se reescala a media 1 dentro de cada país-ola.
+- En la ola 2, cuando falta X025R, la educación se arma desde X023R con los mismos cortes que en Chile 1990.
+- Siete regiones: América Latina y el Caribe; Europa occidental y países anglosajones; Europa postcomunista y Asia central; Asia oriental; Asia del sur y sudeste; Medio Oriente y norte de África; África subsahariana.
