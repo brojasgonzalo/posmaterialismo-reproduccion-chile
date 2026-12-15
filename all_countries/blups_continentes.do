@@ -8,7 +8,12 @@ set more off
 set scheme s1color
 
 **# [1] CONFIGURACION
-global ROOT "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Artículo\all_countries"
+* rutas en profile.do: ART (carpeta Artículo)
+if "$ART"=="" {
+di as error "Falta definir las rutas en profile.do"
+exit 198
+}
+global ROOT "$ART/all_countries"
 * especificación: modelo 1 o 2; w o uw; female 0 = hombres, 1 = mujeres, 2 = ambos
 global MODELO 2
 global PESO w

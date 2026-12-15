@@ -60,11 +60,13 @@ set scheme s1color
 **# [1] CONFIGURACION
 *=============================================================
 
-* Carpeta de este do-file
-global ROOT "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Artículo\WVS"
-
-* Base WVS Chile (formato longitudinal)
-global WVS "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Archivos finales\WVS_CL.dta"
+* Rutas en profile.do: ART (carpeta Artículo) y WVSCL (base WVS Chile, formato longitudinal)
+if "$ART"=="" {
+di as error "Falta definir las rutas en profile.do"
+exit 198
+}
+global ROOT "$ART/WVS"
+global WVS "$WVSCL"
 
 * Rango de edad de la muestra
 global EDADMIN 18

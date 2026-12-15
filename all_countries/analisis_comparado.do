@@ -9,8 +9,12 @@ set more off
 set scheme s1color
 
 **# [1] CONFIGURACION
-global ROOT "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Artículo\all_countries"
-global WVSTS "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Quintero, Bustamante\Datos\WVS\Bases de datos\WVS_Time_Series_1981-2022_stata_v5_0.dta"
+* rutas en profile.do: ART (carpeta Artículo) y WVSTS (WVS Time Series 1981-2022 v5.0, .dta)
+if "$ART"=="" {
+di as error "Falta definir las rutas en profile.do"
+exit 198
+}
+global ROOT "$ART/all_countries"
 global EDADMIN 18
 global EDADMAX 59
 * casos mínimos por país y sexo

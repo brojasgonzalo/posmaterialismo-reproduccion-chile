@@ -35,8 +35,13 @@ set more off
 *=============================================================
 **# [1] CONFIGURACION
 *=============================================================
-global SRC "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Quintero, Bustamante\Datos\Encuesta Bicentenario\Conjunto de datos"
-global OUT "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Artículo\Bicentenario\datos"
+* rutas en profile.do: ART (carpeta Artículo) y BICSRC (carpeta con los archivos anuales de Bicentenario)
+if "$ART"=="" {
+di as error "Falta definir las rutas en profile.do"
+exit 198
+}
+global SRC "$BICSRC"
+global OUT "$ART/Bicentenario/datos"
 capture mkdir "$OUT"
 
 * Variables comunes que deja cada bloque anual

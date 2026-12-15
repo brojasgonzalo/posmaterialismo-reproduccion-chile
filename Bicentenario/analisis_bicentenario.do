@@ -40,7 +40,12 @@ set scheme s1color
 **# [1] CONFIGURACION
 *=============================================================
 
-global ROOT "C:\Users\gonza\Dropbox\Proyectos personales\01.- Desarrollo investigación\Análisis masculinidades\Artículo\Bicentenario"
+* rutas en profile.do: ART (carpeta Artículo)
+if "$ART"=="" {
+di as error "Falta definir las rutas en profile.do"
+exit 198
+}
+global ROOT "$ART/Bicentenario"
 
 * Medida de valores principal: "indice" o "aborto"
 global BICVAL "indice"
