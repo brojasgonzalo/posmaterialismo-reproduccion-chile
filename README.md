@@ -199,6 +199,10 @@ Otras figuras: estimaciones por país ([hijos, hombres](all_countries/figuras/F1
 
 Otras salidas: [AME antes y ahora por país](all_countries/figuras/H2_ame_before_now.png); tablas de homologación (TH), niveles (N1), asociación por región (N2 y N2b, esta última solo con los 38 países con las tres medidas), por país (A3) y BLUP (TB) en [all_countries/tablas/](all_countries/tablas/).
 
+### En conjunto
+
+En casi todos los países, las personas más posmaterialistas tienen algo menos de hijos, pero la diferencia es pequeña y tiene tres rasgos. Pasa en buena parte por la educación, se concentra en las mujeres jóvenes y se apaga desde los 40 años, y casi desaparece al comparar personas con la misma situación de pareja. Es más un patrón de postergación ligado a la educación que de renuncia a los hijos. Es más marcado en Europa occidental y los países anglosajones y no aparece en África subsahariana. Donde el posmaterialismo marca una diferencia más clara es en las normas. En todas las regiones se asocia con rechazar que la mujer necesite hijos para realizarse, y en varias con rechazar que tener hijos sea un deber, pero no con querer menos hijos. Los valores parecen cambiar el sentido que se le da a la maternidad más que el tamaño de familia que se considera deseable. Entre un período y otro, los países mantienen su nivel en esas normas, pero no su lugar en la asociación con el posmaterialismo. Chile está entre los países con la asociación más débil en el comportamiento y es el latinoamericano donde menos pesa en la norma de maternidad. Hoy, en cambio, es de los países donde el posmaterialismo más se asocia con rechazar el deber de tener hijos.
+
 ## Notas de armonización
 
 **WVS**
