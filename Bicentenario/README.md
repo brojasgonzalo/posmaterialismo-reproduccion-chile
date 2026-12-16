@@ -1,6 +1,6 @@
 # Encuesta Bicentenario UC
 
-Análisis aparte para Chile con la Encuesta Bicentenario UC (2006-2014), con el mismo diseño que el análisis de la World Values Survey del [README principal](../README.md): mismas variables dependientes, modelos M1 a M3, AME, descomposición KHB, tempo por tramo de edad, hombres y mujeres de 18 a 59 años, con y sin ponderador. Los do-files son `construir_bicentenario.do` (arma la base) y `analisis_bicentenario.do`.
+Análisis aparte para Chile con la Encuesta Bicentenario UC (2006-2014), con el mismo diseño que el [análisis de la World Values Survey para Chile](../WVS/README.md): mismas variables dependientes, modelos M1 a M3, AME, descomposición KHB, tempo por tramo de edad, hombres y mujeres de 18 a 59 años, con y sin ponderador. Los do-files son `construir_bicentenario.do` (arma la base) y `analisis_bicentenario.do`.
 
 ## Datos
 
