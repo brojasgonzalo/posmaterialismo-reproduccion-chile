@@ -17,8 +17,8 @@ Los do-files están en [all_countries/](all_countries/): `analisis_comparado.do`
 **Variable explicativa.** El índice de posmaterialismo de 12 ítems (Y001, 0-5), estandarizado sobre todos los países y olas, para que una desviación estándar sea la misma unidad en todos.
 
 **Variables dependientes.**
-- Tiene hijos (logit).
-- Número de hijos (Poisson con errores robustos).
+- Tempo: Tiene hijos (logit).
+- Quantum: Número de hijos (Poisson con errores robustos).
 - Normas sobre los hijos, que la WVS pregunta en distintos períodos:
   - Antes (1989-2004): ideal de hijos (D017, 0-10; Poisson) y "una mujer necesita tener hijos para realizarse" (D019, sí o no; logit).
   - Ahora (2017-2022): "tener hijos es un deber con la sociedad" (D026_03), de acuerdo o muy de acuerdo (logit).
