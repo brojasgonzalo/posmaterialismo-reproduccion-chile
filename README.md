@@ -26,7 +26,6 @@ En el índice de 12 ítems (0 a 5), el promedio de los países es 1,97. Europa o
 
 <sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Índice de 12 ítems (0-5). Promedio de los países de cada región encuestados en cada ola (cada país, promedio ponderado), ubicado en el año promedio de la ola. El promedio cambia también según qué países entran en cada ola. Hombres y mujeres de 18 a 59 años.</sub>
 
-### Lo que ya teníamos para Chile
 
 En Chile la asociación entre posmaterialismo y tener hijos fue nula y acotada, tanto en la WVS (1990-2018) como en la Encuesta Bicentenario, y no se replicó entre bases. Lo más consistente fue la educación, que se asocia a la vez con más posmaterialismo y con menos hijos ([WVS/](WVS/README.md), [Bicentenario/](Bicentenario/README.md)). Eso motivó llevar el diseño a todos los países de la WVS.
 
