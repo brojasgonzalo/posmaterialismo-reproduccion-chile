@@ -102,7 +102,6 @@ if "`o'"=="matern" local tt "A woman needs children, 1989-2004"
 if "`o'"=="deber" local tt "Having children is a duty, 2017-2022"
 local lt=cond(inlist("`o'","matern","deber"),"pp per 1 SD of postmaterialism","Children per 1 SD of postmaterialism")
 twoway (scatter yj blup if tipo==0 & chile!=1, mcolor("$C_OTR%70") msymbol(O) msize(small)) (rcap ll ul y if tipo==1, horizontal lcolor(black)) (scatter y b if tipo==1, msymbol(D) mcolor(black) msize(medlarge)) (scatter yj blup if tipo==0 & chile==1, msymbol(D) mcolor("$C_CHL") msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(12) mlabsize(small)), xline(0, lcolor(gs10) lpattern(dash)) ylabel(`yl', angle(0) labsize(small) nogrid) yscale(range(0.5 7.5)) ytitle("") xtitle("`lt'", size(small)) xlabel(, labsize(small) grid glcolor(gs14)) title("`tt'", size(medsmall)) legend(order(1 "Country (BLUP)" 3 "Region (95% CI)" 4 "Chile") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) name(g_`o', replace)
-graph export "figuras/B_`o'.png", replace width(2000)
 local gs `gs' g_`o'
 }
 graph combine `gs', cols(2) graphregion(color(white)) xsize(12) ysize(8)

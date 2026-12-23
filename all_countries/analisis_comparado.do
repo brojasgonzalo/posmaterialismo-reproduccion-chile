@@ -473,20 +473,6 @@ forest "figuras/F1_forest_`o'_`sx'.png" "`xt'" `th'
 }
 }
 
-* Figura 2: AME por país según características del país
-foreach o in parent nchild {
-foreach x in pm_mean cf4059 {
-cargar ame_paises
-keep if wgt=="w" & model==2 & outcome=="`o'"
-gen str5 lab=cond(chile,"Chile","")
-gen double winv=1/se^2
-local xt: variable label `x'
-local yt=cond("`o'"=="parent","AME on Pr(has children)","AME on number of children")
-twoway (scatter b `x' if !lat & !chile, mcolor("$C_OTR") msymbol(O) msize(small)) (scatter b `x' if lat & !chile, mcolor("$C_LAT") msymbol(O) msize(small)) (scatter b `x' if chile, mcolor("$C_CHL") msymbol(D) msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(3)) (lfit b `x' [aw=winv], lcolor(gs6)), by(female, note("") graphregion(color(white)) legend(position(6))) yline(0, lcolor(gs10) lpattern(dash)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) xlabel(, labsize(small)) xtitle("`xt'", size(small)) ytitle("`yt'", size(small)) legend(order(3 "Chile" 2 "Latin America" 1 "Other countries" 4 "Precision-weighted fit") rows(1) size(small) region(lcolor(white))) plotregion(color(white)) xsize(9) ysize(4.5)
-graph export "figuras/F2_ame_vs_`x'_`o'.png", replace width(2000)
-}
-}
-
 * Figura 3: vía educación por país (KHB, % de cambio), línea punteada = promedio de efectos aleatorios
 foreach o in parent nchild {
 forvalues s=0/1 {

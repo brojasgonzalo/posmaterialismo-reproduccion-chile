@@ -1,7 +1,7 @@
 * NORMAS_HIJOS.DO
 * Posmaterialismo y normas sobre los hijos en los países de la WVS (Time Series 1981-2022)
 * Antes (olas 2-4): ideal de hijos (D017) y "la mujer necesita hijos para realizarse" (D019). Ahora (ola 7): "tener hijos es un deber con la sociedad" (D026_03). Número de hijos (X011) en todas las olas.
-* Homologación de las medidas, modelos por país, resumen por región y mapas. Salidas en inglés. Solo revisar el bloque [1].
+* Homologación de las medidas, modelos por país y resumen por región. Salidas en inglés. Solo revisar el bloque [1].
 
 version 17
 clear all
@@ -28,7 +28,7 @@ global C_LAT "235 104 52"
 global C_OTR "160 160 160"
 
 **# [2] PAQUETES, CARPETAS Y PROGRAMAS
-foreach p in estout spmap {
+foreach p in estout {
 capture which `p'
 if _rc ssc install `p', replace
 }
@@ -431,51 +431,5 @@ gen double xm=100*bmatern
 gen double yd=100*bdeber
 twoway (scatter yd xm if !lat & !chile, mcolor("$C_OTR") msymbol(O)) (scatter yd xm if lat & !chile, mcolor("$C_LAT") msymbol(O)) (scatter yd xm if chile, mcolor("$C_CHL") msymbol(D) msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(3)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(3 "Chile" 2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H2_ame_before_now.png", replace width(1800)
-
-**# [9] MAPAS (AME de M2, ponderado, hombres y mujeres juntos)
-capture confirm file "mapa/world_shp.dta"
-if _rc {
-cd mapa
-spshape2dta "ne_50m/ne_50m_admin_0_countries", replace saving(world)
-cd "$ROOT"
-}
-local gphs
-foreach o in nchild ideal matern deber {
-cargar
-keep if wgt=="w" & model==2 & female==2 & outcome=="`o'"
-keep country b p
-if inlist("`o'","matern","deber") replace b=100*b
-tempfile e
-save `e'
-use "mapa/world.dta", clear
-foreach v in ISO_N3_EH ISO_A3 {
-capture rename `=lower("`v'")' `v'
-}
-gen int country=real(ISO_N3_EH)
-merge m:1 country using `e'
-quietly count if _merge==2
-if r(N) {
-di as error ">>> `o': países sin polígono en el mapa"
-list country if _merge==2
-}
-drop if _merge==2
-drop _merge
-quietly summarize b
-local m=1.001*max(abs(r(min)),abs(r(max)))
-local br "`=-`m'' `=-0.5*`m'' `=-0.15*`m'' `=0.15*`m'' `=0.5*`m'' `m'"
-local fmt=cond(inlist("`o'","matern","deber"),"%4.1f","%5.3f")
-format b `fmt'
-if "`o'"=="nchild" local tt "Number of children"
-if "`o'"=="ideal" local tt "Ideal number of children, 1989-2004"
-if "`o'"=="matern" local tt "A woman needs children, 1989-2004"
-if "`o'"=="deber" local tt "Having children is a duty, 2017-2022"
-local lt=cond(inlist("`o'","matern","deber"),"pp per 1 SD","Children per 1 SD")
-spmap b using "mapa/world_shp.dta" if ISO_A3!="ATA", id(_ID) fcolor(RdBu) clmethod(custom) clbreaks(`br') ocolor(white ..) osize(vvthin ..) ndfcolor(gs14) ndocolor(white) ndsize(vvthin) ndlabel("No data") legend(position(8) size(vsmall)) legtitle("`lt'") legstyle(2) title("`tt'", size(medsmall)) graphregion(color(white))
-graph save "figuras/M_`o'.gph", replace
-graph export "figuras/M_`o'.png", replace width(2400)
-local gphs `"`gphs' "figuras/M_`o'.gph""'
-}
-graph combine `gphs', cols(2) graphregion(color(white)) xsize(12) ysize(7)
-graph export "figuras/M_all.png", replace width(3000)
 
 capture log close norm

@@ -20,18 +20,11 @@ La teoría implica asociaciones en tres niveles: personas más posmaterialistas 
 
 En el índice de 12 ítems (0 a 5), el promedio de los países es 1,97. Europa occidental y los países anglosajones son los más posmaterialistas y Europa postcomunista la menos. Las diferencias entre países son menores que entre personas: la desviación estándar de los promedios de país es 0,38 y la individual 1,18. Dentro de los países el índice casi no cambia: entre la primera y la última ola sube 0,04 puntos en promedio, y en América Latina, Europa occidental y África subsahariana baja.
 
-| Región | Países | Promedio | Rango | Cambio [países] |
-|---|---|---|---|---|
-| Todos | 99 | 1,97 | 1,04-2,97 | 0,04 [76] |
-| América Latina y el Caribe | 15 | 2,19 | 1,81-2,56 | −0,13 [12] |
-| Europa occidental y anglosajones | 14 | 2,54 | 2,00-2,97 | −0,08 [13] |
-| Europa postcomunista y Asia central | 26 | 1,72 | 1,04-2,42 | 0,17 [22] |
-| Asia oriental | 7 | 1,97 | 1,31-2,26 | 0,02 [4] |
-| Asia del sur y sudeste | 11 | 1,94 | 1,76-2,17 | 0,27 [9] |
-| Medio Oriente y norte de África | 14 | 1,77 | 1,16-2,32 | 0,03 [10] |
-| África subsahariana | 12 | 1,87 | 1,69-2,08 | −0,19 [6] |
+**Figura 1. Posmaterialismo por año en cada región**
 
-<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Promedio y rango de los promedios de país; cada país es el promedio de sus país-olas ponderadas. Cambio: última menos primera ola, países con dos o más olas. Hombres y mujeres de 18 a 59 años.</sub>
+![Índice de posmaterialismo por año, una línea por región](all_countries/figuras/F0_postmat_regions.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. Índice de 12 ítems (0-5). Promedio de los países de cada región encuestados en cada ola (cada país, promedio ponderado), ubicado en el año promedio de la ola. El promedio cambia también según qué países entran en cada ola. Hombres y mujeres de 18 a 59 años.</sub>
 
 ### Lo que ya teníamos para Chile
 
@@ -81,31 +74,30 @@ Si se cumple H2 pero no H3, la asociación entre países reflejaría rasgos esta
 
 ### Modelos
 
-**País por país.** En cada país $k$ y por sexo se estiman M1 a M3, logit para tener hijos y Poisson para el número de hijos:
+**Modelo principal: multinivel de tres niveles.** Personas en país-olas en países (Fairbrother, 2014), con logit para tener hijos y Poisson para el número de hijos:
 
-$$\text{logit}\,\Pr(y_i=1)=\alpha_k+\beta_k\,PM_i+\mathbf{x}_i'\boldsymbol{\theta}_k \qquad \log E(n_i)=\alpha_k+\beta_k\,PM_i+\mathbf{x}_i'\boldsymbol{\theta}_k$$
+```math
+\text{logit}\,\Pr(y_{ijt}=1)=\beta_0+\beta_1 PM_{ijt}+\gamma_B\,\overline{PM}_{j}+\gamma_W\,(\overline{PM}_{jt}-\overline{PM}_{j})+\mathbf{x}'_{ijt}\boldsymbol{\theta}+u_j+v_{jt}
+```
 
-Se reportan efectos marginales promedio (AME), que aquí se leen como asociaciones (Mood, 2010). Los AME de los países se resumen con un meta-análisis de efectos aleatorios (REML):
+En el Poisson, el lado izquierdo es $`\log E(n_{ijt})`$. Donde:
 
-$$\widehat{\text{AME}}_k=\mu+\eta_k+\varepsilon_k,\qquad \eta_k\sim N(0,\tau^2),\qquad \varepsilon_k\sim N(0,\widehat{se}_k^{\,2})$$
+- $`i`$ es la persona, $`t`$ la ola y $`j`$ el país.
+- $`PM_{ijt}`$ es el posmaterialismo de la persona.
+- $`\overline{PM}_{j}`$ es el promedio del país entre olas; $`\gamma_B`$ es la asociación entre países.
+- $`\overline{PM}_{jt}-\overline{PM}_{j}`$ es el desvío de cada ola respecto de ese promedio; $`\gamma_W`$ es la asociación con el cambio dentro del país.
+- $`\mathbf{x}_{ijt}`$ son los controles de M1 a M3, incluida la ola.
+- $`u_j`$ y $`v_{jt}`$ son los interceptos aleatorios de país y de país-ola.
 
-Una meta-regresión agrega características del país calculadas con la misma WVS (posmaterialismo promedio, hijos de las mujeres de 40 a 59 años, porcentaje con educación alta) y la región. Los BLUP acercan la estimación de cada país al promedio de su región según su precisión. El paso de M1 a M2 se descompone con KHB (Karlson, Holm y Breen, 2012), como descripción y no como prueba de mediación.
+Como $`PM_{ijt}`$ entra sin centrar, $`\gamma_B`$ y $`\gamma_W`$ son asociaciones contextuales, netas de la individual. Se reportan AME con los efectos aleatorios en cero y se prueba $`\gamma_B=\gamma_W`$. ML0 es el modelo vacío y ML1 a ML3 corresponden a M1 a M3. La correlación intraclase (la parte de la varianza que está entre países y entre país-olas) se calcula con los mismos modelos en versión lineal.
+
+**País por país.** En cada país y por sexo se estiman M1 a M3 (logit y Poisson) y se reportan efectos marginales promedio (AME), que aquí se leen como asociaciones (Mood, 2010). Los AME de los países se resumen con un meta-análisis de efectos aleatorios (REML). Una meta-regresión agrega características del país calculadas con la misma WVS (posmaterialismo promedio, hijos de las mujeres de 40 a 59 años, porcentaje con educación alta) y la región, y los BLUP acercan la estimación de cada país al promedio de su región según su precisión. El paso de M1 a M2 se descompone con KHB (Karlson, Holm y Breen, 2012), como descripción y no como prueba de mediación.
 
 **Calendario.** Un modelo conjunto por sexo (M2) con efectos fijos de país-ola y errores agrupados por país, que interactúa el posmaterialismo con el tramo de edad (18-24, 25-29, 30-34, 35-39, 40-49, 50-59).
 
 **Normas.** País por país, M2 con hombres y mujeres juntos y sexo como control, resumidos por región con meta-regresión.
 
-**Multinivel de tres niveles.** Personas $i$ en país-olas $t$ en países $j$ (Fairbrother, 2014):
-
-$$\text{logit}\,\Pr(y_{ijt}=1)=\beta_0+\beta_1\,PM_{ijt}+\gamma_B\,\overline{PM}_j+\gamma_W\,(\overline{PM}_{jt}-\overline{PM}_j)+\mathbf{x}_{ijt}'\boldsymbol{\theta}+\delta_t+u_j+v_{jt}$$
-
-$$u_j\sim N(0,\sigma^2_u),\qquad v_{jt}\sim N(0,\sigma^2_v)$$
-
-Para el número de hijos, el mismo lado derecho con $\log E(n_{ijt})$ (Poisson). $\overline{PM}_{jt}$ es el promedio del país-ola y $\overline{PM}_j$ el promedio de las olas del país. Como $PM_{ijt}$ entra sin centrar, $\gamma_B$ (entre países) y $\gamma_W$ (cambio dentro del país) son asociaciones contextuales, netas de la individual. Se reportan AME con los efectos aleatorios en cero y se prueba $\gamma_B=\gamma_W$. ML0 es el modelo vacío y ML1 a ML3 corresponden a M1 a M3. La correlación intraclase se calcula con los mismos modelos en versión lineal:
-
-$$\rho_{j}=\frac{\sigma^2_u}{\sigma^2_u+\sigma^2_v+\sigma^2_e},\qquad \rho_{jt}=\frac{\sigma^2_u+\sigma^2_v}{\sigma^2_u+\sigma^2_v+\sigma^2_e}$$
-
-Los análisis país por país se estiman con y sin ponderador; los multinivel, sin ponderar. Como robustez, los multinivel se repiten como modelos lineales ([R_multilevel_linear.docx](all_countries/tablas/R_multilevel_linear.docx)).
+Los análisis país por país se estiman con y sin ponderador; los multinivel, sin ponderar. Como robustez, los multinivel se repiten como modelos lineales ([tablas](all_countries/tablas/R_multilevel_linear.docx), [figura](all_countries/figuras/R_multilevel_linear.png)).
 
 ## Resultados
 
@@ -136,7 +128,7 @@ Los análisis país por país se estiman con y sin ponderador; los multinivel, s
 - **La situación de pareja reduce la asociación entre países.** En ML3 baja a un tercio en los hombres y deja de ser significativa en las mujeres. Los hombres son la excepción: la asociación se mantiene en tener hijos (−3,7 puntos) y en el número de hijos (−0,28).
 - Los modelos lineales dan los mismos resultados.
 
-**Figura 1. Asociación individual, entre países y con el cambio dentro del país**
+**Figura 2. Asociación individual, entre países y con el cambio dentro del país**
 
 ![AME del posmaterialismo individual, entre países y dentro del país, modelos de tres niveles](all_countries/figuras/F5_multilevel.png)
 
@@ -162,7 +154,7 @@ Los análisis país por país se estiman con y sin ponderador; los multinivel, s
 - Entre las mujeres la asociación es negativa hasta los 39 años y se apaga desde los 40 (tener hijos: −2,5 puntos entre los 18 y 24 años, −0,8 entre los 35 y 39, cero entre los 50 y 59). Entre los hombres es negativa entre los 25 y 39 años y se reduce después.
 - El patrón se parece más a postergar los hijos que a no tenerlos.
 
-**Figura 2. Asociación con el número de hijos por tramo de edad**
+**Figura 3. Asociación con el número de hijos por tramo de edad**
 
 ![AME del posmaterialismo sobre el número de hijos por tramo de edad, todos los países](all_countries/figuras/F4_tempo_regions_nchild.png)
 
@@ -176,13 +168,13 @@ Los análisis país por país se estiman con y sin ponderador; los multinivel, s
 - La asociación con la maternidad es negativa en todas las regiones, de 4,7 puntos en Europa occidental y los países anglosajones a 1,5-1,8 en Asia del sur y sudeste y en Europa postcomunista. Con el deber solo tres regiones se distinguen de cero.
 - Entre países hay persistencia en los niveles (donde más se decía que la mujer necesita hijos es donde hoy más se dice que es un deber, r = 0,72), pero no en la asociación con el posmaterialismo (r = 0,20).
 
-**Figura 3. Asociación con las normas por región y país**
+**Figura 4. Asociación con las normas por región y país**
 
 ![AME del posmaterialismo por región, con el BLUP de cada país](all_countries/figuras/B_all.png)
 
 <sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. AME del posmaterialismo (1 DE), M2, hombres y mujeres de 18 a 59 años, ponderado. Rombos negros: promedio de la región en una meta-regresión de efectos aleatorios (REML), con intervalo de confianza al 95%. Puntos: BLUP de cada país.</sub>
 
-Otras figuras y tablas en [all_countries/figuras/](all_countries/figuras/) y [all_countries/tablas/](all_countries/tablas/): estimaciones por país (F1, A1), vía por educación (F3, A2), tramos de edad para tener hijos (F4), meta-análisis y meta-regresión (T2, T3), normas por región y país (H1, H2, N1, N2, A3, TB) y homologación de las normas (TH).
+Otras figuras y tablas en [all_countries/figuras/](all_countries/figuras/) y [all_countries/tablas/](all_countries/tablas/): posmaterialismo por región (T4), estimaciones por país (F1, A1), vía por educación (F3, A2), tramos de edad para tener hijos (F4), meta-análisis y meta-regresión (T2, T3), normas por región y país (H1, H2, N1, N2, A3, TB) y homologación de las normas (TH).
 
 ## Conclusiones
 

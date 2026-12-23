@@ -18,7 +18,7 @@ global ROOT "$ART/all_countries"
 * 1: corre los lineales multinivel (minutos) / los logit y Poisson multinivel (horas)
 global LINEAL 0
 global NOLINEAL 0
-* 1: salidas principales con lo guardado: nivel de posmaterialismo por región (T4), logit y Poisson (T5, F5, T7 y TA) e ICC de los lineales (T6); segundos
+* 1: salidas principales con lo guardado: nivel de posmaterialismo por región (T4 y F0), logit y Poisson (T5, F5, T7 y TA) e ICC de los lineales (T6); segundos
 global PRINCIPALES 1
 * 1: robustez con los lineales, aparte, con lo guardado (tablas/R_multilevel_linear.docx y figuras/R_multilevel_linear.png; segundos)
 global ROBUSTEZ 1
@@ -579,6 +579,28 @@ putdocx table t4=data(Region Countries Mean Range Change), varnames
 putdocx paragraph
 putdocx text ("12-item postmaterialism index (0-5), people aged 18-59 in the analytic sample (individual SD: `sdi'). Mean and range of the country means; each country is the mean of its weighted country-wave means. Change: last minus first wave, countries with two or more waves (number in brackets).")
 putdocx save "tablas/T4_postmat_levels.docx", replace
+* figura: posmaterialismo por año, una línea por región (promedio de los países encuestados en cada ola, en el año promedio de la ola)
+use "resultados/comparado_analitica.dta", clear
+keep if insample
+collapse (mean) pm=postmat12 [aw=wt], by(region country wave year)
+collapse (mean) pm year, by(region wave)
+sort region year
+local cols `" "42 120 214" "235 104 52" "46 160 90" "200 50 60" "140 90 180" "160 110 60" "230 170 30" "'
+local syms "O D T S X Oh Dh"
+quietly levelsof region, local(rr)
+local g
+local leg
+local i=0
+foreach r of local rr {
+local ++i
+local c: word `i' of `cols'
+local m: word `i' of `syms'
+local lb: label (region) `r'
+local g `"`g' (connected pm year if region==`r', lcolor("`c'") mcolor("`c'") msymbol(`m') lwidth(medthick))"'
+local leg `"`leg' `i' "`lb'""'
+}
+twoway `g', ylabel(1(.5)3, angle(0) labsize(small) grid glcolor(gs14)) xlabel(1990(5)2020, labsize(small)) ytitle("Postmaterialism index (0-5)", size(small)) xtitle("") legend(order(`leg') cols(2) size(small) position(6) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(9) ysize(6)
+graph export "figuras/F0_postmat_regions.png", replace width(2400)
 putdocx clear
 putdocx begin
 tabml "resultados/multinivel.dta" `W1' "figuras/F5_multilevel.png" "Table 5. Individual and contextual association of postmaterialism with having children and number of children: three-level logit and Poisson models" "Has children: multilevel logit; number of children: multilevel Poisson. Average marginal effects with random effects set to zero, in percentage points (has children) and children (number of children); variances on the log-odds and log scale." t5
