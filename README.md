@@ -61,15 +61,15 @@ Las variables de M3 pueden ser consecuencia de tener hijos, por lo que M3 se lee
 
 ### Hipótesis
 
-Según la STD:
+A partir de la STD y de sus críticas:
 
 - **H1.** Las personas más posmaterialistas tienen menor probabilidad de tener hijos y menos hijos, sobre todo a edades jóvenes (postergación).
-- **H2.** En los países más posmaterialistas se tienen menos hijos, más allá del posmaterialismo de cada persona.
-- **H3.** Cuando un país se vuelve más posmaterialista entre olas, baja la probabilidad de tener hijos y el número de hijos.
-- **H4.** Parte de la asociación pasa por la formación de pareja: se reduce al comparar personas con la misma situación de pareja.
+- **H2.** Esa asociación se debilita al considerar las condiciones estructurales: la educación, que se asocia a la vez con más posmaterialismo y con menos hijos, y la situación de pareja y laboral.
+- **H3.** Si la STD describe un proceso general, la asociación se observa en las distintas regiones del mundo y no solo en Europa occidental y los países anglosajones.
+- **H4.** La asociación también aparece en el agregado: en los países más posmaterialistas se tienen menos hijos, más allá del posmaterialismo de cada persona, y lo mismo ocurre cuando un país se vuelve más posmaterialista entre olas.
 - **H5.** El posmaterialismo se asocia con menor adhesión a las normas que hacen de los hijos una necesidad o un deber.
 
-Si se cumple H2 pero no H3, la asociación entre países reflejaría rasgos estables de los países más que el cambio de valores (Fairbrother, 2014).
+Si los países más posmaterialistas tienen menos hijos pero el cambio entre olas no se asocia, la diferencia entre países reflejaría rasgos estables de los países más que el cambio de valores (Fairbrother, 2014).
 
 ### Modelos
 
