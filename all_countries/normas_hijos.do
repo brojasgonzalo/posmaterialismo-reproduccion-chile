@@ -24,6 +24,8 @@ global EDUC23 1
 global KEY postmat_z
 global PESOS w uw
 global C_PT "70 70 70"
+* nombres de países en H1 y H2, con distancia mínima entre etiquetas como proporción del rango (0 = todos; más alto = menos nombres)
+global ETIQ 0.03
 
 **# [2] PAQUETES, CARPETAS Y PROGRAMAS
 foreach p in estout {
@@ -59,6 +61,30 @@ capture program drop cargar
 program define cargar
 use "resultados/ame_normas.dta", clear
 merge m:1 country using "resultados/normas_paises.dta", nogen keep(match) keepusing(cname region lat tres)
+end
+
+* etiqueta etq con el nombre del país, partiendo por los más alejados del centro y saltando los que quedan muy cerca de otra etiqueta
+capture program drop etiq
+program define etiq
+args x y d
+tempvar c
+quietly summarize `x'
+local mx=r(mean)
+local rx=r(max)-r(min)
+quietly summarize `y'
+local my=r(mean)
+local ry=r(max)-r(min)
+gen double `c'=((`x'-`mx')/`rx')^2+((`y'-`my')/`ry')^2 if !missing(`x',`y')
+gsort -`c'
+gen str40 etq=""
+forvalues i=1/`=_N' {
+if missing(`c'[`i']) continue
+local ok=1
+forvalues j=1/`=`i'-1' {
+if etq[`j']!="" & sqrt(((`x'[`i']-`x'[`j'])/`rx')^2+((`y'[`i']-`y'[`j'])/`ry')^2)<`d' local ok=0
+}
+if `ok' quietly replace etq=cname[`i'] in `i'
+}
 end
 
 * celda b (se) con estrellas; mult = 100 para pasar probabilidades a puntos porcentuales
@@ -207,7 +233,8 @@ local rc_id=r(rho)
 * Figura H1: maternidad antes vs deber ahora, promedios por país
 gen double pm=100*matern
 gen double pd=100*deber
-twoway (scatter pd pm, mcolor("$C_PT") msymbol(O)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+etiq pm pd $ETIQ
+twoway (scatter pd pm, mcolor("$C_PT") msymbol(O) mlabel(etq) mlabsize(tiny) mlabcolor(gs8) mlabposition(3)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H1_levels_before_now.png", replace width(1800)
 * Tabla H: homologación
 use "resultados/homolog_antes_pais.dta", clear
@@ -402,7 +429,8 @@ di as text _n ">>> Correlación entre países de los AME (antes: bideal bmatern;
 pwcorr bnchild bideal bmatern bdeber, obs sig
 gen double xm=100*bmatern
 gen double yd=100*bdeber
-twoway (scatter yd xm, mcolor("$C_PT") msymbol(O)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+etiq xm yd $ETIQ
+twoway (scatter yd xm, mcolor("$C_PT") msymbol(O) mlabel(etq) mlabsize(tiny) mlabcolor(gs8) mlabposition(3)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H2_ame_before_now.png", replace width(1800)
 
 capture log close norm
