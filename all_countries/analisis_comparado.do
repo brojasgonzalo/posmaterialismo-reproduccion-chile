@@ -28,9 +28,7 @@ global MUESTRA m3
 * postmat_z: z sobre todos los países (misma escala). postmat_zc: z dentro de cada país
 global KEY postmat_z
 global PESOS w uw
-global C_LAT "235 104 52"
-global C_WES "42 120 214"
-global C_OTR "160 160 160"
+global C_PT "70 70 70"
 
 **# [2] PAQUETES, CARPETAS Y PROGRAMAS
 foreach p in estout khb {
@@ -76,7 +74,7 @@ label define female 0 "Men" 1 "Women", replace
 label values female female
 end
 
-* forest por país: necesita b ll ul cname lat, una fila por país
+* forest por país: necesita b ll ul cname, una fila por país
 capture program drop forest
 program define forest
 args file xtit theta
@@ -86,7 +84,7 @@ local yl
 forvalues i=1/`=_N' {
 local yl `"`yl' `i' "`=cname[`i']'""'
 }
-twoway (rcap ll ul rk if !lat, horizontal lcolor("$C_OTR")) (scatter rk b if !lat, mcolor("$C_OTR") msymbol(O) msize(vsmall)) (rcap ll ul rk if lat, horizontal lcolor("$C_LAT")) (scatter rk b if lat, mcolor("$C_LAT") msymbol(O) msize(vsmall)), xline(0, lcolor(gs10) lpattern(dash)) xline(`theta', lcolor(gs4) lpattern(shortdash)) ylabel(`yl', angle(0) labsize(tiny) noticks nogrid) xlabel(, labsize(small) grid glcolor(gs14)) ytitle("") xtitle("`xtit'", size(small)) legend(order(4 "Latin America" 2 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(11)
+twoway (rcap ll ul rk, horizontal lcolor("$C_PT")) (scatter rk b, mcolor("$C_PT") msymbol(O) msize(vsmall)), xline(0, lcolor(gs10) lpattern(dash)) xline(`theta', lcolor(gs4) lpattern(shortdash)) ylabel(`yl', angle(0) labsize(tiny) noticks nogrid) xlabel(, labsize(small) grid glcolor(gs14)) ytitle("") xtitle("`xtit'", size(small)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(11)
 graph export "`file'", replace width(1800)
 drop rk
 end
@@ -470,15 +468,14 @@ forest "figuras/F3_khb_education_`o'_`sx'.png" "`xt'" `th'
 }
 }
 
-* Figura 4: tempo, todos los países, América Latina y Occidente
+* Figura 4: tempo, todos los países
 foreach o in parent nchild {
 use "resultados/tempo_regiones.dta", clear
-keep if outcome=="`o'" & inlist(group,0,1,2)
+keep if outcome=="`o'" & group==0
 label define female 0 "Men" 1 "Women", replace
 label values female female
-gen double x=agegrp+cond(group==0,-0.16,cond(group==1,0,0.16))
 local yt=cond("`o'"=="parent","AME on Pr(has children)","AME on number of children")
-twoway (rcap ll ul x if group==0, lcolor(gs8)) (scatter b x if group==0, mcolor(gs8) msymbol(O) msize(small)) (rcap ll ul x if group==1, lcolor("$C_LAT")) (scatter b x if group==1, mcolor("$C_LAT") msymbol(O) msize(small)) (rcap ll ul x if group==2, lcolor("$C_WES")) (scatter b x if group==2, mcolor("$C_WES") msymbol(O) msize(small)), by(female, note("") graphregion(color(white)) legend(position(6))) yline(0, lcolor(gs10) lpattern(dash)) xlabel(1 "18-24" 2 "25-29" 3 "30-34" 4 "35-39" 5 "40-49" 6 "50-59", labsize(small) noticks) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) xtitle("Age group", size(small)) ytitle("`yt'", size(small)) legend(order(2 "All countries" 4 "Latin America" 6 "Western Europe and English-speaking") rows(1) size(small) region(lcolor(white))) plotregion(color(white)) xsize(9) ysize(4.5)
+twoway (rcap ll ul agegrp, lcolor("$C_PT")) (scatter b agegrp, mcolor("$C_PT") msymbol(O) msize(small)), by(female, note("") graphregion(color(white)) legend(off)) yline(0, lcolor(gs10) lpattern(dash)) xlabel(1 "18-24" 2 "25-29" 3 "30-34" 4 "35-39" 5 "40-49" 6 "50-59", labsize(small) noticks) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) xtitle("Age group", size(small)) ytitle("`yt'", size(small)) plotregion(color(white)) xsize(9) ysize(4.5)
 graph export "figuras/F4_tempo_regions_`o'.png", replace width(2000)
 }
 

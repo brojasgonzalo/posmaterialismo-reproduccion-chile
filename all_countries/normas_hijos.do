@@ -23,8 +23,7 @@ global NMIN 300
 global EDUC23 1
 global KEY postmat_z
 global PESOS w uw
-global C_LAT "235 104 52"
-global C_OTR "160 160 160"
+global C_PT "70 70 70"
 
 **# [2] PAQUETES, CARPETAS Y PROGRAMAS
 foreach p in estout {
@@ -208,7 +207,7 @@ local rc_id=r(rho)
 * Figura H1: maternidad antes vs deber ahora, promedios por país
 gen double pm=100*matern
 gen double pd=100*deber
-twoway (scatter pd pm if !lat, mcolor("$C_OTR") msymbol(O)) (scatter pd pm if lat, mcolor("$C_LAT") msymbol(O)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+twoway (scatter pd pm, mcolor("$C_PT") msymbol(O)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H1_levels_before_now.png", replace width(1800)
 * Tabla H: homologación
 use "resultados/homolog_antes_pais.dta", clear
@@ -403,7 +402,7 @@ di as text _n ">>> Correlación entre países de los AME (antes: bideal bmatern;
 pwcorr bnchild bideal bmatern bdeber, obs sig
 gen double xm=100*bmatern
 gen double yd=100*bdeber
-twoway (scatter yd xm if !lat, mcolor("$C_OTR") msymbol(O)) (scatter yd xm if lat, mcolor("$C_LAT") msymbol(O)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+twoway (scatter yd xm, mcolor("$C_PT") msymbol(O)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(off) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H2_ame_before_now.png", replace width(1800)
 
 capture log close norm
