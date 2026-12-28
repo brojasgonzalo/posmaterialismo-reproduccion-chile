@@ -1,6 +1,6 @@
 * ANALISIS_COMPARADO.DO
-* Mismo diseño de WVS/analisis_wvs.do aplicado a todos los países de la WVS (Time Series 1981-2022, olas 2 a 7)
-* Se estima país por país; Chile se marca en tablas y figuras. Hombres y mujeres de 18 a 59.
+* Posmaterialismo y comportamiento reproductivo en todos los países de la WVS (Time Series 1981-2022, olas 2 a 7)
+* Se estima país por país. Hombres y mujeres de 18 a 59.
 * Salidas en inglés: tablas/, figuras/, resultados/, logs/. Solo revisar el bloque [1].
 
 version 17
@@ -21,16 +21,13 @@ global EDADMAX 59
 global NMIN 300
 * primera ola (2 = 1989-1993; con 3 sale la ola sin X025R)
 global OLAMIN 2
-* ola 2: educación desde X023R (mismos cortes que Chile 1990) cuando falta X025R
+* ola 2: educación desde X023R (hasta 15 años bajo, 16-20 medio, 21 o más alto) cuando falta X025R
 global EDUC23 1
-* m3: misma muestra en M1-M3, como en Chile. m2: solo exige las variables de M2 (M3 corre en su submuestra)
+* m3: misma muestra en M1-M3. m2: solo exige las variables de M2 (M3 corre en su submuestra)
 global MUESTRA m3
 * postmat_z: z sobre todos los países (misma escala). postmat_zc: z dentro de cada país
 global KEY postmat_z
 global PESOS w uw
-* países que se comparan con Chile en el bloque [10] (códigos ISO separados por coma: Argentina, Uruguay)
-global COMPARA 32,858
-global C_CHL "200 30 45"
 global C_LAT "235 104 52"
 global C_WES "42 120 214"
 global C_OTR "160 160 160"
@@ -79,7 +76,7 @@ label define female 0 "Men" 1 "Women", replace
 label values female female
 end
 
-* forest por país: necesita b ll ul cname chile lat, una fila por país
+* forest por país: necesita b ll ul cname lat, una fila por país
 capture program drop forest
 program define forest
 args file xtit theta
@@ -89,7 +86,7 @@ local yl
 forvalues i=1/`=_N' {
 local yl `"`yl' `i' "`=cname[`i']'""'
 }
-twoway (rcap ll ul rk if !lat & !chile, horizontal lcolor("$C_OTR")) (scatter rk b if !lat & !chile, mcolor("$C_OTR") msymbol(O) msize(vsmall)) (rcap ll ul rk if lat & !chile, horizontal lcolor("$C_LAT")) (scatter rk b if lat & !chile, mcolor("$C_LAT") msymbol(O) msize(vsmall)) (rcap ll ul rk if chile, horizontal lcolor("$C_CHL") lwidth(medthick)) (scatter rk b if chile, mcolor("$C_CHL") msymbol(D) msize(small)), xline(0, lcolor(gs10) lpattern(dash)) xline(`theta', lcolor(gs4) lpattern(shortdash)) ylabel(`yl', angle(0) labsize(tiny) noticks nogrid) xlabel(, labsize(small) grid glcolor(gs14)) ytitle("") xtitle("`xtit'", size(small)) legend(order(6 "Chile" 4 "Latin America" 2 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(11)
+twoway (rcap ll ul rk if !lat, horizontal lcolor("$C_OTR")) (scatter rk b if !lat, mcolor("$C_OTR") msymbol(O) msize(vsmall)) (rcap ll ul rk if lat, horizontal lcolor("$C_LAT")) (scatter rk b if lat, mcolor("$C_LAT") msymbol(O) msize(vsmall)), xline(0, lcolor(gs10) lpattern(dash)) xline(`theta', lcolor(gs4) lpattern(shortdash)) ylabel(`yl', angle(0) labsize(tiny) noticks nogrid) xlabel(, labsize(small) grid glcolor(gs14)) ytitle("") xtitle("`xtit'", size(small)) legend(order(4 "Latin America" 2 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(11)
 graph export "`file'", replace width(1800)
 drop rk
 end
@@ -115,7 +112,6 @@ replace region=7 if inlist(country,231,288,404,466,566,646,710,716,800,834,854,8
 label define region 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa"
 label values region region
 gen byte lat=region==1
-gen byte chile=country==152
 gen byte female=(X001==2) if inlist(X001,1,2)
 gen int age=X003 if X003>=0
 keep if inrange(age,$EDADMIN,$EDADMAX) & !missing(female)
@@ -154,13 +150,11 @@ bysort country: egen double postmat_zc=std(postmat12) if insample
 quietly tab wave, gen(wv_)
 quietly tab educ3, gen(ed_)
 quietly tab union, gen(un_)
-keep country cname region lat chile wave year cw wt female age age2 agegrp cohort10 nchild parent postmat12 postmat_z postmat_zc educ3 union employed livpar income city20k m3ok insample wv_* ed_* un_*
+keep country cname region lat wave year cw wt female age age2 agegrp cohort10 nchild parent postmat12 postmat_z postmat_zc educ3 union employed livpar income city20k m3ok insample wv_* ed_* un_*
 compress
 save "resultados/comparado_analitica.dta", replace
 di as text _n ">>> Casos por región y sexo"
 tab region female if insample
-di as text _n ">>> Chile en esta base (comparar con WVS/analisis_wvs.do)"
-tab wave female if insample & chile
 
 global X1 "c.age##c.age i.wave"
 global X2 "$X1 i.educ3"
@@ -179,7 +173,7 @@ collapse (mean) pm_mean=postmat12 cf4059=cf edhigh=edh [aw=wt], by(country)
 tempfile agg
 save `agg'
 restore
-collapse (min) y0=year (max) y1=year (sum) nwaves=tw nmen=men nwom=wom (first) region lat chile, by(country)
+collapse (min) y0=year (max) y1=year (sum) nwaves=tw nmen=men nwom=wom (first) region lat, by(country)
 merge 1:1 country using `agg', nogen
 label define region 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa", replace
 label values region region
@@ -282,19 +276,16 @@ post `HP' (`s') ("`o'") (T[1,1]) (T[2,1]) (T[5,1]) (T[6,1]) (r(N))
 }
 }
 postclose `HP'
-* tempo: grupo 0 = todos, 1-7 = regiones, 8 = Chile
+* tempo: grupo 0 = todos, 1-7 = regiones
 tempname HT
 postfile `HT' byte group byte female str8 outcome int agegrp double(b se ll ul) using "resultados/tempo_regiones.dta", replace
-forvalues g=0/8 {
+forvalues g=0/7 {
 local gif ""
-if inrange(`g',1,7) local gif "& region==`g'"
-if `g'==8 local gif "& chile"
-local fe=cond(`g'==8,"i.wave","i.cw")
-local vce=cond(`g'==8,"vce(robust)","vce(cluster country)")
+if `g'>0 local gif "& region==`g'"
 forvalues s=0/1 {
 foreach o in parent nchild {
 local mod=cond("`o'"=="parent","logit","poisson")
-capture quietly `mod' `o' c.$KEY##i.agegrp c.age##c.age `fe' i.educ3 [pweight=wt] if insample & female==`s' `gif', `vce'
+capture quietly `mod' `o' c.$KEY##i.agegrp c.age##c.age i.cw i.educ3 [pweight=wt] if insample & female==`s' `gif', vce(cluster country)
 if _rc continue
 di as text ">>> Tempo, grupo `g', `o', female = `s'"
 capture noisily testparm c.$KEY#i.agegrp
@@ -349,7 +340,7 @@ capture noisily esttab MR1_`o'_0 MR2_`o'_0 MR3_`o'_0 MR1_`o'_1 MR2_`o'_1 MR3_`o'
 }
 
 **# [9] TABLAS Y FIGURAS
-* Tabla 2: promedio entre países, regiones, modelo conjunto y Chile (M2, ponderado)
+* Tabla 2: promedio entre países, regiones y modelo conjunto (M2, ponderado)
 use "resultados/meta.dta", clear
 keep if wgt=="w" & model==2
 keep outcome female group b se k
@@ -359,22 +350,15 @@ use "resultados/pooled_fe.dta", clear
 gen byte group=99
 keep outcome female group b se
 append using `mt'
-save `mt', replace
-cargar ame_paises
-keep if chile & wgt=="w" & model==2
-gen byte group=98
-gen int k=1
-keep outcome female group b se k
-append using `mt'
 gen double pz=2*normal(-abs(b/se))
 gen str24 cell=string(b,"%6.3f")+cond(pz<0.001,"***",cond(pz<0.01,"**",cond(pz<0.05,"*","")))+" ("+string(se,"%5.3f")+")"
 gen str12 col=outcome+"_"+string(female)
 keep group col cell k
 reshape wide cell k, i(group) j(col) string
-label define grp 0 "All countries (random effects)" 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa" 98 "Chile" 99 "All countries (pooled, country-wave FE)"
+label define grp 0 "All countries (random effects)" 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa" 99 "All countries (pooled, country-wave FE)"
 label values group grp
 decode group, gen(Group)
-gen byte ord=cond(group==98,0,cond(group==0,1,cond(group==99,2,group+2)))
+gen byte ord=cond(group==0,1,cond(group==99,2,group+2))
 sort ord
 gen str4 Countries=string(kparent_1)
 rename (cellparent_0 cellparent_1 cellnchild_0 cellnchild_1) (Has_children_men Has_children_women N_children_men N_children_women)
@@ -386,24 +370,20 @@ local nota
 foreach o in parent nchild {
 forvalues s=0/1 {
 local sx=cond(`s'==0,"men","women")
-quietly summarize b if chile & outcome=="`o'" & female==`s'
-local bc=r(mean)
-quietly count if outcome=="`o'" & female==`s' & b<`bc'
-local lo=r(N)+1
 quietly count if outcome=="`o'" & female==`s'
 local K=r(N)
 quietly count if outcome=="`o'" & female==`s' & p<0.05 & b<0
 local neg=r(N)
 quietly count if outcome=="`o'" & female==`s' & p<0.05 & b>0
 local pos=r(N)
-local nota "`nota' `o', `sx': Chile ranks `lo' of `K' (lowest = 1); `neg' countries significantly negative, `pos' significantly positive."
+local nota "`nota' `o', `sx': `neg' of `K' countries significantly negative, `pos' significantly positive."
 }
 }
 use `t2', clear
 putdocx clear
 putdocx begin
 putdocx paragraph
-putdocx text ("Table 2. Average marginal effect of postmaterialism (1 SD), M2: Chile, world average and regions (weighted)")
+putdocx text ("Table 2. Average marginal effect of postmaterialism (1 SD), M2: world average and regions (weighted)")
 putdocx table t2=data(Group Countries Has_children_men Has_children_women N_children_men N_children_women), varnames
 putdocx paragraph
 putdocx text ("Country-by-country logit (has children) and Poisson (number of children) models with age, age squared, wave fixed effects and education; averages across countries by random-effects meta-analysis (REML). Pooled: one model per sex with country-wave fixed effects, standard errors clustered by country. Standard errors in parentheses. * p<0.05, ** p<0.01, *** p<0.001. Countries: number of countries (women).")
@@ -490,77 +470,16 @@ forest "figuras/F3_khb_education_`o'_`sx'.png" "`xt'" `th'
 }
 }
 
-* Figura 4: tempo, todos los países, América Latina, Occidente y Chile
+* Figura 4: tempo, todos los países, América Latina y Occidente
 foreach o in parent nchild {
 use "resultados/tempo_regiones.dta", clear
-keep if outcome=="`o'" & inlist(group,0,1,2,8)
+keep if outcome=="`o'" & inlist(group,0,1,2)
 label define female 0 "Men" 1 "Women", replace
 label values female female
-gen double x=agegrp+cond(group==0,-0.24,cond(group==1,-0.08,cond(group==2,0.08,0.24)))
+gen double x=agegrp+cond(group==0,-0.16,cond(group==1,0,0.16))
 local yt=cond("`o'"=="parent","AME on Pr(has children)","AME on number of children")
-twoway (rcap ll ul x if group==0, lcolor(gs8)) (scatter b x if group==0, mcolor(gs8) msymbol(O) msize(small)) (rcap ll ul x if group==1, lcolor("$C_LAT")) (scatter b x if group==1, mcolor("$C_LAT") msymbol(O) msize(small)) (rcap ll ul x if group==2, lcolor("$C_WES")) (scatter b x if group==2, mcolor("$C_WES") msymbol(O) msize(small)) (rcap ll ul x if group==8, lcolor("$C_CHL")) (scatter b x if group==8, mcolor("$C_CHL") msymbol(D) msize(small)), by(female, note("") graphregion(color(white)) legend(position(6))) yline(0, lcolor(gs10) lpattern(dash)) xlabel(1 "18-24" 2 "25-29" 3 "30-34" 4 "35-39" 5 "40-49" 6 "50-59", labsize(small) noticks) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) xtitle("Age group", size(small)) ytitle("`yt'", size(small)) legend(order(2 "All countries" 4 "Latin America" 6 "Western Europe and English-speaking" 8 "Chile") rows(1) size(small) region(lcolor(white))) plotregion(color(white)) xsize(9) ysize(4.5)
+twoway (rcap ll ul x if group==0, lcolor(gs8)) (scatter b x if group==0, mcolor(gs8) msymbol(O) msize(small)) (rcap ll ul x if group==1, lcolor("$C_LAT")) (scatter b x if group==1, mcolor("$C_LAT") msymbol(O) msize(small)) (rcap ll ul x if group==2, lcolor("$C_WES")) (scatter b x if group==2, mcolor("$C_WES") msymbol(O) msize(small)), by(female, note("") graphregion(color(white)) legend(position(6))) yline(0, lcolor(gs10) lpattern(dash)) xlabel(1 "18-24" 2 "25-29" 3 "30-34" 4 "35-39" 5 "40-49" 6 "50-59", labsize(small) noticks) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) xtitle("Age group", size(small)) ytitle("`yt'", size(small)) legend(order(2 "All countries" 4 "Latin America" 6 "Western Europe and English-speaking") rows(1) size(small) region(lcolor(white))) plotregion(color(white)) xsize(9) ysize(4.5)
 graph export "figuras/F4_tempo_regions_`o'.png", replace width(2000)
 }
-
-**# [10] CHILE FRENTE A PAISES SELECCIONADOS: PRUEBA DE LA DIFERENCIA
-* modelo conjunto totalmente interactuado con país (equivale a modelos separados); diferencia de AME con Chile como base
-* se puede correr solo, junto con [1] y [2]
-use "resultados/comparado_analitica.dta", clear
-keep if insample & inlist(country,152,$COMPARA)
-fvset base 152 country
-levelsof country if country!=152, local(otros)
-tempname HD
-postfile `HD' byte model str8 outcome byte female int country double(b se p pjoint) using "resultados/dif_chile.dta", replace
-forvalues m=1/2 {
-local xs=cond(`m'==1,"c.age c.age#c.age i.wave","c.age c.age#c.age i.wave i.educ3")
-forvalues s=0/1 {
-foreach o in parent nchild {
-local mod=cond("`o'"=="parent","logit","poisson")
-quietly `mod' `o' i.country##(c.$KEY `xs') [pweight=wt] if female==`s', vce(robust)
-di as text _n ">>> Diferencia con Chile: M`m', `o', female = `s'"
-margins r.country, dydx($KEY)
-matrix T=r(table)
-local pj=.
-capture local pj=r(p)
-capture matrix P=r(p)
-if !_rc local pj=P[1,1]
-local j=0
-foreach c of local otros {
-local ++j
-post `HD' (`m') ("`o'") (`s') (`c') (T[1,`j']) (T[2,`j']) (T[4,`j']) (`pj')
-}
-}
-}
-}
-postclose `HD'
-* Tabla 4
-use "resultados/dif_chile.dta", clear
-merge m:1 country using "resultados/paises_nivel2.dta", nogen keep(match) keepusing(cname)
-gen str24 cell=string(b,"%6.3f")+cond(p<0.001,"***",cond(p<0.01,"**",cond(p<0.05,"*","")))+" ("+string(se,"%5.3f")+")"
-gen str40 Comparison=cname+" minus Chile"
-gen str12 col=outcome+"_"+string(female)
-preserve
-keep model col pjoint
-duplicates drop
-gen str24 cell="p = "+string(pjoint,"%5.3f")
-gen str40 Comparison="Joint test (all equal to Chile)"
-gen int country=9999
-tempfile jt
-save `jt'
-restore
-append using `jt'
-keep model country Comparison col cell
-reshape wide cell, i(model country) j(col) string
-gen str3 Model="M"+string(model)
-sort model country
-rename (cellparent_0 cellparent_1 cellnchild_0 cellnchild_1) (Has_children_men Has_children_women N_children_men N_children_women)
-putdocx clear
-putdocx begin
-putdocx paragraph
-putdocx text ("Table 4. Difference in the average marginal effect of postmaterialism (1 SD) between selected countries and Chile (weighted)")
-putdocx table t4=data(Model Comparison Has_children_men Has_children_women N_children_men N_children_women), varnames
-putdocx paragraph
-putdocx text ("Pooled model of the compared countries, fully interacted with country; Chile is the reference. M1: age, age squared and wave fixed effects. M2: M1 + education. Logit for has children, Poisson for number of children. Robust standard errors in parentheses. * p<0.05, ** p<0.01, *** p<0.001.")
-putdocx save "tablas/T4_difference_chile.docx", replace
 
 capture log close comp

@@ -20,7 +20,6 @@ global PESO w
 global SEXO 2
 * 1 = todos los países con cada variable; 2 = solo los países con las tres medidas
 global SET 1
-global C_CHL "200 30 45"
 global C_OTR "160 160 160"
 
 cd "$ROOT"
@@ -29,14 +28,14 @@ log using "logs/blups_continentes.log", replace text name(blup)
 * etiquetas de región (use las borra, por eso va en un programa)
 capture program drop rglab
 program define rglab
-label define rg 1 "Latin America" 2 "West and English-speaking" 3 "Post-communist" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and N. Africa" 7 "Sub-Saharan Africa" 8 "Chile, country estimate" 9 "Chile, BLUP" 10 "Between-country SD (tau)", replace
+label define rg 1 "Latin America" 2 "West and English-speaking" 3 "Post-communist" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and N. Africa" 7 "Sub-Saharan Africa" 10 "Between-country SD (tau)", replace
 label values region rg
 end
 
 **# [2] META-REGRESION POR REGION Y BLUP POR PAIS
 use "resultados/ame_normas.dta", clear
 keep if wgt=="$PESO" & model==$MODELO & female==$SEXO
-merge m:1 country using "resultados/normas_paises.dta", nogen keep(match) keepusing(cname region chile tres)
+merge m:1 country using "resultados/normas_paises.dta", nogen keep(match) keepusing(cname region tres)
 if $SET==2 keep if tres
 drop if missing(se) | se==0 | missing(region)
 * probabilidades en puntos porcentuales
@@ -65,7 +64,7 @@ foreach g of local rs {
 quietly count if region==`g'
 post `HR' ("`o'") (`g') (_b[`g'.region]) (_se[`g'.region]) (e(tau2)) (e(I2_res)) (r(N))
 }
-keep country cname region chile tres outcome b se xb u seu blup
+keep country cname region tres outcome b se xb u seu blup
 if "`o'"!="nchild" append using `acum'
 save `acum', replace
 }
@@ -73,8 +72,6 @@ postclose `HR'
 use `acum', clear
 rglab
 save "resultados/blups_paises.dta", replace
-di as text _n ">>> Chile: AME del país y BLUP"
-list outcome b se xb blup if chile==1, noobs
 
 **# [3] FIGURAS: PAISES (BLUP) Y PROMEDIO REGIONAL
 local gs
@@ -95,19 +92,18 @@ gen double y=8-region
 gen double yj=y+(mod(country*7,9)-4)*0.06 if tipo==0
 gen double ll=b-1.96*se if tipo==1
 gen double ul=b+1.96*se if tipo==1
-gen str5 lab=cond(chile==1,"Chile","")
 if "`o'"=="nchild" local tt "Number of children"
 if "`o'"=="ideal" local tt "Ideal number of children, 1989-2004"
 if "`o'"=="matern" local tt "A woman needs children, 1989-2004"
 if "`o'"=="deber" local tt "Having children is a duty, 2017-2022"
 local lt=cond(inlist("`o'","matern","deber"),"pp per 1 SD of postmaterialism","Children per 1 SD of postmaterialism")
-twoway (scatter yj blup if tipo==0 & chile!=1, mcolor("$C_OTR%70") msymbol(O) msize(small)) (rcap ll ul y if tipo==1, horizontal lcolor(black)) (scatter y b if tipo==1, msymbol(D) mcolor(black) msize(medlarge)) (scatter yj blup if tipo==0 & chile==1, msymbol(D) mcolor("$C_CHL") msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(12) mlabsize(small)), xline(0, lcolor(gs10) lpattern(dash)) ylabel(`yl', angle(0) labsize(small) nogrid) yscale(range(0.5 7.5)) ytitle("") xtitle("`lt'", size(small)) xlabel(, labsize(small) grid glcolor(gs14)) title("`tt'", size(medsmall)) legend(order(1 "Country (BLUP)" 3 "Region (95% CI)" 4 "Chile") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) name(g_`o', replace)
+twoway (scatter yj blup if tipo==0, mcolor("$C_OTR%70") msymbol(O) msize(small)) (rcap ll ul y if tipo==1, horizontal lcolor(black)) (scatter y b if tipo==1, msymbol(D) mcolor(black) msize(medlarge)), xline(0, lcolor(gs10) lpattern(dash)) ylabel(`yl', angle(0) labsize(small) nogrid) yscale(range(0.5 7.5)) ytitle("") xtitle("`lt'", size(small)) xlabel(, labsize(small) grid glcolor(gs14)) title("`tt'", size(medsmall)) legend(order(1 "Country (BLUP)" 3 "Region (95% CI)") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) name(g_`o', replace)
 local gs `gs' g_`o'
 }
 graph combine `gs', cols(2) graphregion(color(white)) xsize(12) ysize(8)
 graph export "figuras/B_all.png", replace width(3000)
 
-**# [4] TABLA TB: PROMEDIO REGIONAL, CHILE Y DISPERSION ENTRE PAISES
+**# [4] TABLA TB: PROMEDIO REGIONAL Y DISPERSION ENTRE PAISES
 local st `"cond(z<0.001,"***",cond(z<0.01,"**",cond(z<0.05,"*","")))"'
 use "resultados/blups_regiones.dta", clear
 gen double z=2*normal(-abs(b/se))
@@ -122,19 +118,6 @@ tempfile tau
 save `tau'
 restore
 keep outcome region cell
-tempfile tb
-save `tb'
-use "resultados/blups_paises.dta", clear
-keep if chile==1
-gen double z=2*normal(-abs(b/se))
-gen str32 c8=string(b,"%6.3f")+`st'+" ("+string(se,"%5.3f")+")"
-replace c8=string(b,"%5.2f")+`st'+" ("+string(se,"%5.2f")+")" if inlist(outcome,"matern","deber")
-gen str32 c9=string(blup,"%6.3f")
-replace c9=string(blup,"%5.2f") if inlist(outcome,"matern","deber")
-keep outcome c8 c9
-reshape long c, i(outcome) j(region)
-rename c cell
-append using `tb'
 append using `tau', keep(outcome region cell)
 reshape wide cell, i(region) j(outcome) string
 rglab
@@ -147,10 +130,10 @@ local ks=cond($SET==2,"only countries with the three norm measures","all countri
 putdocx clear
 putdocx begin
 putdocx paragraph
-putdocx text ("Table TB. Effect of postmaterialism (1 SD) by region and Chile's BLUP, M$MODELO, `sx' (`pw', `ks')")
+putdocx text ("Table TB. Effect of postmaterialism (1 SD) by region, M$MODELO, `sx' (`pw', `ks')")
 putdocx table tb=data(Region Children Ideal Mother Duty), varnames
 putdocx paragraph
-putdocx text ("Random-effects meta-regression (REML) of country average marginal effects on region indicators, with a common between-country variance. Region rows: regional mean, standard error in parentheses, number of countries in brackets. Chile, BLUP: regional mean plus the empirical Bayes prediction of Chile's deviation. Children and Ideal: change in number of children (Poisson). Mother and Duty: change in percentage points (logit). * p<0.05, ** p<0.01, *** p<0.001.")
+putdocx text ("Random-effects meta-regression (REML) of country average marginal effects on region indicators, with a common between-country variance. Region rows: regional mean, standard error in parentheses, number of countries in brackets. Children and Ideal: change in number of children (Poisson). Mother and Duty: change in percentage points (logit). * p<0.05, ** p<0.01, *** p<0.001.")
 putdocx save "tablas/TB_blups_by_region.docx", replace
 
 capture log close blup

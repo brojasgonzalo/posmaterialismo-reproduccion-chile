@@ -10,3 +10,6 @@
 !**/tablas/*.docx
 # Archivos temporales de Word (tabla abierta)
 ~$*
+# Análisis de Chile para otro paper, solo en este equipo
+/WVS/
+/Bicentenario/

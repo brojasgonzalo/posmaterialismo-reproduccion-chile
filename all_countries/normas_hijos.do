@@ -19,11 +19,10 @@ global EDADMIN 18
 global EDADMAX 59
 * casos mínimos por país y sexo en cada variable
 global NMIN 300
-* ola 2: educación desde X023R (mismos cortes que Chile 1990) cuando falta X025R
+* ola 2: educación desde X023R (hasta 15 años bajo, 16-20 medio, 21 o más alto) cuando falta X025R
 global EDUC23 1
 global KEY postmat_z
 global PESOS w uw
-global C_CHL "200 30 45"
 global C_LAT "235 104 52"
 global C_OTR "160 160 160"
 
@@ -52,7 +51,7 @@ end
 capture program drop labreg
 program define labreg
 args v
-label define region 0 "All countries" 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa" 98 "Chile", replace
+label define region 0 "All countries" 1 "Latin America and the Caribbean" 2 "Western Europe and English-speaking" 3 "Post-communist Europe and Central Asia" 4 "East Asia" 5 "South and Southeast Asia" 6 "Middle East and North Africa" 7 "Sub-Saharan Africa", replace
 label values `v' region
 end
 
@@ -60,7 +59,7 @@ end
 capture program drop cargar
 program define cargar
 use "resultados/ame_normas.dta", clear
-merge m:1 country using "resultados/normas_paises.dta", nogen keep(match) keepusing(cname region lat chile tres)
+merge m:1 country using "resultados/normas_paises.dta", nogen keep(match) keepusing(cname region lat tres)
 end
 
 * celda b (se) con estrellas; mult = 100 para pasar probabilidades a puntos porcentuales
@@ -92,7 +91,6 @@ replace region=6 if inlist(country,12,275,364,368,400,422,434,504,634,682,788,79
 replace region=7 if inlist(country,231,288,404,466,566,646,710,716,800,834,854,894)
 labreg region
 gen byte lat=region==1
-gen byte chile=country==152
 gen byte antes=inrange(wave,2,4)
 gen byte ahora=wave==7
 gen byte female=(X001==2) if inlist(X001,1,2)
@@ -142,7 +140,7 @@ bysort country: egen byte _h`o'=max(s_`o')
 }
 gen byte tres=_hideal & _hmatern & _hdeber
 drop _h*
-keep country cname region lat chile antes ahora wave year cw wt female age age2 educ3 postmat12 postmat_z nchild ideal matern deber deber5 famimp abortok god hwife base s_* tres
+keep country cname region lat antes ahora wave year cw wt female age age2 educ3 postmat12 postmat_z nchild ideal matern deber deber5 famimp abortok god hwife base s_* tres
 compress
 save "resultados/normas_analitica.dta", replace
 foreach o in nchild ideal matern deber {
@@ -180,11 +178,11 @@ if !_rc post `HC' (`c') (r(rho)) (2*r(rho)/(1+r(rho))) (r(N))
 }
 postclose `HC'
 * (b) anclas: correlación de cada medida con variables preguntadas en ambos períodos
-* conjuntos: 1 = todos los países, 2 = los países con las tres medidas, 3 = Chile
+* conjuntos: 1 = todos los países, 2 = los países con las tres medidas
 tempname HH
 postfile `HH' byte set str8 target str10 anchor double rho long N using "resultados/homolog_anclas.dta", replace
-forvalues k=1/3 {
-local sf=cond(`k'==1,"1",cond(`k'==2,"tres","chile"))
+forvalues k=1/2 {
+local sf=cond(`k'==1,"1","tres")
 foreach t in ideal matern deber5 {
 foreach a in nchild famimp abortok god hwife postmat12 {
 capture quietly corr `t'_w `a'_w [aw=wt] if `sf'
@@ -196,7 +194,7 @@ postclose `HH'
 * (c) nivel país: promedios de cada medida
 use "resultados/normas_analitica.dta", clear
 keep if base
-collapse (mean) nchild ideal matern deber deber5 (max) region lat chile tres [aw=wt], by(country)
+collapse (mean) nchild ideal matern deber deber5 (max) region lat tres [aw=wt], by(country)
 decode country, gen(cname)
 labreg region
 save "resultados/normas_paises.dta", replace
@@ -208,10 +206,9 @@ local kc_md=r(N)
 quietly corr ideal deber
 local rc_id=r(rho)
 * Figura H1: maternidad antes vs deber ahora, promedios por país
-gen str5 lab=cond(chile,"Chile","")
 gen double pm=100*matern
 gen double pd=100*deber
-twoway (scatter pd pm if !lat & !chile, mcolor("$C_OTR") msymbol(O)) (scatter pd pm if lat & !chile, mcolor("$C_LAT") msymbol(O)) (scatter pd pm if chile, mcolor("$C_CHL") msymbol(D) msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(3)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(3 "Chile" 2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+twoway (scatter pd pm if !lat, mcolor("$C_OTR") msymbol(O)) (scatter pd pm if lat, mcolor("$C_LAT") msymbol(O)) (lfit pd pm, lcolor(gs6)), xtitle("A woman needs children to be fulfilled, 1989-2004 (%)", size(small)) ytitle("Having children is a duty, 2017-2022 (% agree)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H1_levels_before_now.png", replace width(1800)
 * Tabla H: homologación
 use "resultados/homolog_antes_pais.dta", clear
@@ -220,10 +217,8 @@ local r_med=r(p50)
 local r_min=r(min)
 local r_max=r(max)
 local r_k=r(N)
-quietly summarize rho if country==152
-local r_chl=r(mean)
 use "resultados/homolog_anclas.dta", clear
-keep if inlist(set,2,3)
+keep if set==2
 gen str8 cell=string(rho,"%5.2f")
 gen str12 col=target+"_"+string(set)
 keep anchor col cell
@@ -242,16 +237,16 @@ replace Anchor="Importance of God" if anchor=="god"
 replace Anchor="Being a housewife is as fulfilling" if anchor=="hwife"
 replace Anchor="Abortion justifiable" if anchor=="abortok"
 replace Anchor="Postmaterialism index" if anchor=="postmat12"
-rename (cellideal_2 cellmatern_2 celldeber5_2 cellideal_3 cellmatern_3 celldeber5_3) (Ideal_common Mother_common Duty_common Ideal_Chile Mother_Chile Duty_Chile)
+rename (cellideal_2 cellmatern_2 celldeber5_2) (Ideal_common Mother_common Duty_common)
 putdocx clear
 putdocx begin
 putdocx paragraph
 putdocx text ("Table H. Harmonization of the fertility norm measures")
 putdocx paragraph
-putdocx text ("A. Before (1989-2004): ideal number of children and 'a woman needs children to be fulfilled', asked of the same respondents. Within country-wave correlation, all countries: `: di %4.2f `r_all''. Cronbach's alpha (two standardized items, within country-wave): `: di %4.2f `a_all''; without centering: `: di %4.2f `a_raw''. Country correlations (`r_k' countries): median `: di %4.2f `r_med'', range `: di %4.2f `r_min'' to `: di %4.2f `r_max''; Chile `: di %4.2f `r_chl''.")
+putdocx text ("A. Before (1989-2004): ideal number of children and 'a woman needs children to be fulfilled', asked of the same respondents. Within country-wave correlation, all countries: `: di %4.2f `r_all''. Cronbach's alpha (two standardized items, within country-wave): `: di %4.2f `a_all''; without centering: `: di %4.2f `a_raw''. Country correlations (`r_k' countries): median `: di %4.2f `r_med'', range `: di %4.2f `r_min'' to `: di %4.2f `r_max''.")
 putdocx paragraph
 putdocx text ("B. Correlation of each measure with items asked in both periods, within country-wave. Common: the countries with the three measures. Ideal and Mother: 1989-2004; Duty: 2017-2022 (1-5, higher = more agreement).")
-putdocx table th=data(Anchor Ideal_common Mother_common Duty_common Ideal_Chile Mother_Chile Duty_Chile), varnames
+putdocx table th=data(Anchor Ideal_common Mother_common Duty_common), varnames
 putdocx paragraph
 putdocx text ("C. Between countries: correlation of the country share saying a woman needs children (1989-2004) with the share agreeing that having children is a duty (2017-2022): `: di %4.2f `rc_md'' (`kc_md' countries). Ideal number of children with duty: `: di %4.2f `rc_id''. Weighted correlations; the duty item was never asked together with the other two, so its link with them can only be assessed through common correlates (B) and country averages (C).")
 putdocx save "tablas/TH_harmonization.docx", replace
@@ -331,23 +326,11 @@ collapse (mean) nchild ideal matern deber (count) kn=nchild ki=ideal km=matern k
 tempfile r
 save `r'
 restore
-preserve
-keep if chile
-gen byte kn=1
-gen byte ki=1
-gen byte km=1
-gen byte kd=1
-replace region=98
-keep region nchild ideal matern deber kn ki km kd
-tempfile ch
-save `ch'
-restore
 collapse (mean) nchild ideal matern deber (count) kn=nchild ki=ideal km=matern kd=deber
 gen byte region=0
 append using `r'
-append using `ch'
 labreg region
-gen byte ord=cond(region==98,0,cond(region==0,1,region+1))
+gen byte ord=cond(region==0,1,region+1)
 sort ord
 decode region, gen(Region)
 gen str14 Children=string(nchild,"%4.2f")+" ("+string(kn)+")"
@@ -368,14 +351,6 @@ foreach st in 1 2 {
 use "resultados/meta_normas.dta", clear
 keep if set==`st' & wgt=="w" & model==2 & female==2
 keep outcome group b se k
-tempfile mt
-save `mt'
-cargar
-keep if chile & wgt=="w" & model==2 & female==2
-gen byte group=98
-gen int k=1
-keep outcome group b se k
-append using `mt'
 gen double mult=cond(inlist(outcome,"matern","deber"),100,1)
 gen double z=2*normal(-abs(b/se))
 gen str32 cell=string(mult*b,"%6.3f")+cond(z<0.001,"***",cond(z<0.01,"**",cond(z<0.05,"*","")))+" ("+string(mult*se,"%5.3f")+") ["+string(k)+"]"
@@ -383,7 +358,7 @@ keep group outcome cell
 reshape wide cell, i(group) j(outcome) string
 labreg group
 decode group, gen(Region)
-gen byte ord=cond(group==98,0,cond(group==0,1,group+1))
+gen byte ord=cond(group==0,1,group+1)
 sort ord
 rename (cellnchild cellideal cellmatern celldeber) (Children Ideal Mother Duty)
 local tt=cond(`st'==1,"all countries with each measure","only the countries with the three norm measures")
@@ -422,14 +397,13 @@ putdocx save "tablas/A3_country_ame_norms.docx", replace
 **# [8] ANTES Y AHORA: AME POR PAIS
 cargar
 keep if wgt=="w" & model==2 & female==2
-keep country cname lat chile outcome b
+keep country cname lat outcome b
 reshape wide b, i(country) j(outcome) string
 di as text _n ">>> Correlación entre países de los AME (antes: bideal bmatern; ahora: bdeber)"
 pwcorr bnchild bideal bmatern bdeber, obs sig
-gen str5 lab=cond(chile,"Chile","")
 gen double xm=100*bmatern
 gen double yd=100*bdeber
-twoway (scatter yd xm if !lat & !chile, mcolor("$C_OTR") msymbol(O)) (scatter yd xm if lat & !chile, mcolor("$C_LAT") msymbol(O)) (scatter yd xm if chile, mcolor("$C_CHL") msymbol(D) msize(medium) mlabel(lab) mlabcolor("$C_CHL") mlabposition(3)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(3 "Chile" 2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
+twoway (scatter yd xm if !lat, mcolor("$C_OTR") msymbol(O)) (scatter yd xm if lat, mcolor("$C_LAT") msymbol(O)) (lfit yd xm, lcolor(gs6)), xline(0, lcolor(gs10) lpattern(dash)) yline(0, lcolor(gs10) lpattern(dash)) xtitle("AME on 'a woman needs children', 1989-2004 (pp)", size(small)) ytitle("AME on 'having children is a duty', 2017-2022 (pp)", size(small)) xlabel(, labsize(small)) ylabel(, labsize(small) angle(0) grid glcolor(gs14)) legend(order(2 "Latin America" 1 "Other countries") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(7) ysize(5)
 graph export "figuras/H2_ame_before_now.png", replace width(1800)
 
 capture log close norm
