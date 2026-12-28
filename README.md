@@ -2,9 +2,9 @@
 
 ## Problema y pregunta de investigación
 
-La fecundidad cayó bajo el nivel de reemplazo en buena parte del mundo. La teoría de la segunda transición demográfica (STD) lo atribuye en parte a un cambio de valores: la autonomía individual y la autorrealización compiten con tener hijos (van de Kaa, 1987; Lesthaeghe, 2010). Una forma de medir ese cambio es el posmaterialismo de Inglehart (1977, 1997). La evidencia que une valores y fecundidad es sobre todo agregada: los países más posmaterialistas tienen menos hijos. Pero esa asociación puede darse entre personas, entre países o en el cambio de cada país en el tiempo, y cada nivel dice algo distinto sobre la teoría.
+La fecundidad cayó bajo el nivel de reemplazo en buena parte del mundo. La teoría de la segunda transición demográfica (STD) lo atribuye en parte a un cambio de valores: la autonomía individual y la autorrealización compiten con tener hijos (van de Kaa, 1987; Lesthaeghe, 2010). Una forma de medir ese cambio es el posmaterialismo de Inglehart (1977, 1997). La evidencia que une valores y fecundidad es sobre todo agregada: los países más posmaterialistas tienen menos hijos. Queda por ver si la relación se mantiene al mirar a las personas, en muchos países a la vez, y una vez descontadas las condiciones materiales que la propia STD pone como precondición.
 
-**Pregunta.** ¿Se asocia el posmaterialismo con tener hijos y con el número de hijos, y en qué nivel: entre personas, entre países o en el cambio de los países entre olas? De forma complementaria, ¿se asocia con las normas sobre los hijos?
+**Pregunta.** ¿Se asocia el posmaterialismo con el comportamiento reproductivo (tener hijos y el número de hijos) una vez consideradas las condiciones estructurales que lo enmarcan, y se sostiene esa relación en el conjunto de países del mundo? De forma complementaria, ¿se asocia con las normas sobre los hijos?
 
 El análisis es correlacional. Usa el archivo longitudinal de la World Values Survey (1989-2022), con hombres y mujeres de 18 a 59 años de 99 países. Para Chile se hicieron análisis aparte con la WVS ([WVS/](WVS/)) y con la Encuesta Bicentenario UC ([Bicentenario/](Bicentenario/)).
 
