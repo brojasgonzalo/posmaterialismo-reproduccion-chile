@@ -202,7 +202,17 @@ Otras figuras y tablas están en [all_countries/figuras/](all_countries/figuras/
 
 ## Conclusiones
 
-[en desarrollo]
+En el conjunto de países, el posmaterialismo se asocia con el comportamiento reproductivo de forma negativa pero pequeña. Una desviación estándar más de posmaterialismo va con alrededor de un punto menos de probabilidad de tener hijos y unas centésimas de hijo menos, y en la mayoría de los países, por separado, la asociación no se distingue de cero. Entre las mujeres es negativa hasta los 39 años y se apaga desde los 40, un patrón más cercano a postergar los hijos que a no tenerlos (H1).
+
+Las condiciones estructurales pesan más que los valores. La asociación se achica al considerar la educación, que acompaña a la vez a un mayor posmaterialismo y a tener menos hijos, y se acerca a cero al considerar la situación de pareja, el empleo y la vida con los padres (H2). Que estas condiciones se interpongan no contradice a la STD, ya que alude a uno de sus supuestos, el de las condiciones materiales como precondición para que los valores se expresen (Lesthaeghe y Surkyn, 1988; van de Kaa, 1987). Lo que los datos no respaldan es su versión más fuerte, según la cual el posmaterialismo, como orientación individual, inhibe la reproducción.
+
+Los valores operan, pero no de forma transversal. La asociación es más fuerte en Europa occidental y los países anglosajones y en Medio Oriente y norte de África, y desaparece en África subsahariana (H3). En el agregado es mayor, porque los países más posmaterialistas tienen menos hijos más allá del posmaterialismo de cada persona, pero cuando un país se vuelve más posmaterialista entre olas no baja la probabilidad de tener hijos ni el número de hijos (H4). La diferencia entre países refleja entonces rasgos estables de los países más que el cambio de valores (Fairbrother, 2014), y también se reduce con las condiciones estructurales, a un tercio entre los hombres y por debajo de la significancia entre las mujeres. Los hombres son la excepción, con una asociación entre países que se mantiene.
+
+El posmaterialismo se asocia con una normativa reproductiva menos exigente, que deja de hacer de los hijos una condición para la realización de la mujer o un deber con la sociedad, pero no con un menor número ideal de hijos (H5). Que cambie la normativa sin que cambie el ideal ni, en buena medida, el número de hijos, es coherente con una paternidad y una maternidad que se reformulan más que abandonarse.
+
+La relación que los datos autorizan no es la asociación inhibitoria que la STD haría esperar, sino un vínculo débil, mediado por el terreno estructural que lo sostiene. Los valores dentro de las dinámicas reproductivas parecen operar a la sombra de las estructuras y se despliegan en los márgenes que ellas habilitan.
+
+Los datos son transversales y no permiten establecer la dirección de las asociaciones. La situación de pareja y el empleo pueden ser precondición o consecuencia de tener hijos, y tener hijos mide un estado al momento de la encuesta, no el destino reproductivo. El cambio dentro de los países se estima con pocas olas y poca variación, y sin la European Values Study, Europa occidental queda con pocos países.
 
 ## Bibliografía
 
