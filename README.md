@@ -198,7 +198,13 @@ Los análisis país por país se estiman con y sin ponderador y los multinivel s
 
 <sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2022. AME del posmaterialismo (1 DE), M2, hombres y mujeres de 18 a 59 años, ponderado. Los rombos negros son el promedio de la región en una meta-regresión de efectos aleatorios (REML), con intervalo de confianza al 95%, y los puntos, el BLUP de cada país.</sub>
 
-Otras figuras y tablas están en [all_countries/figuras/](all_countries/figuras/) y [all_countries/tablas/](all_countries/tablas/), entre ellas el posmaterialismo por región (T4), las estimaciones por país (F1, A1), la vía por educación (F3, A2), los tramos de edad para tener hijos (F4), el meta-análisis y la meta-regresión (T2, T3), la normativa reproductiva por región y país (H1, H2, N1, N2, A3, TB) y su homologación (TH).
+**Figura 5. Asociación con la maternidad por país**
+
+![AME y BLUP del posmaterialismo sobre "una mujer necesita tener hijos para realizarse", por país y región](all_countries/figuras/BC_matern.png)
+
+<sub>Fuente: elaboración propia a partir de la World Values Survey, archivo longitudinal, olas 1989-2004. AME del posmaterialismo (1 DE) sobre el acuerdo con que una mujer necesita tener hijos para realizarse, en puntos porcentuales, M2, hombres y mujeres de 18 a 59 años, ponderado. Los círculos vacíos son la estimación de cada país y los llenos, el BLUP, que acerca cada país al promedio de su región según su precisión. Países ordenados por el BLUP dentro de cada región.</sub>
+
+Otras figuras y tablas están en [all_countries/figuras/](all_countries/figuras/) y [all_countries/tablas/](all_countries/tablas/), entre ellas el posmaterialismo por región (T4), las estimaciones por país (F1, A1), la vía por educación (F3, A2), los tramos de edad para tener hijos (F4), el meta-análisis y la meta-regresión (T2, T3), la normativa reproductiva por región y país (H1, H2, N1, N2, A3, TB), el BLUP de cada país en las otras medidas (BC) y la homologación de la normativa (TH).
 
 ## Conclusiones
 
