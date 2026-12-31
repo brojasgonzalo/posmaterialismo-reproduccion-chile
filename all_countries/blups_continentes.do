@@ -136,4 +136,14 @@ putdocx paragraph
 putdocx text ("Random-effects meta-regression (REML) of country average marginal effects on region indicators, with a common between-country variance. Region rows: regional mean, standard error in parentheses, number of countries in brackets. Children and Ideal: change in number of children (Poisson). Mother and Duty: change in percentage points (logit). * p<0.05, ** p<0.01, *** p<0.001.")
 putdocx save "tablas/TB_blups_by_region.docx", replace
 
+**# [5] FIGURAS BC: AME Y BLUP DE CADA PAIS, POR REGION
+foreach o in nchild ideal matern deber {
+use "resultados/blups_paises.dta", clear
+keep if outcome=="`o'"
+rglab
+local lt=cond(inlist("`o'","matern","deber"),"pp per 1 SD of postmaterialism","Children per 1 SD of postmaterialism")
+graph dot (asis) b blup, over(cname, sort(2) label(labsize(tiny))) over(region, label(labsize(small))) nofill marker(1, msymbol(Oh) mcolor("$C_OTR") msize(small)) marker(2, msymbol(O) mcolor(black) msize(small)) linetype(line) lines(lcolor(gs15)) yline(0, lcolor(gs10) lpattern(dash)) ytitle("`lt'", size(small)) ylabel(, labsize(small)) legend(order(1 "Country estimate" 2 "BLUP") rows(1) size(small) region(lcolor(white))) graphregion(color(white)) plotregion(color(white)) xsize(6) ysize(12)
+graph export "figuras/BC_`o'.png", replace width(1800)
+}
+
 capture log close blup
